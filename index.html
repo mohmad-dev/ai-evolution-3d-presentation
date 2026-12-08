@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Evolution of Artificial Intelligence (1950–2026)</title>
+
+    <!-- Editorial Serif + Clean Sans Typography (graceful offline fallback) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           ARCHITECTURAL MUSEUM DESIGN SYSTEM
+           Warm Alabaster & Machined Brass — Zero AI Clichés
+           ========================================================= */
+        :root {
+            --bg-cur: #F3F1EC;
+            --ink-primary: #15171C;
+            --ink-secondary: #4C5362;
+            --ink-muted: #7B8291;
+            --hairline: rgba(21, 23, 28, 0.13);
+            --accent: #9A6B2F;
+
+            --font-display: 'Instrument Serif', 'Georgia', serif;
+            --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+
+            --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background: var(--bg-cur);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: auto;
+        }
+
+        body {
+            background: var(--bg-cur);
+            color: var(--ink-primary);
+            overflow-x: hidden;
+            transition: background-color 0.75s var(--ease-editorial);
+        }
+
+        /* Native continuous scroll driver (11 chapters = 1100vh) */
+        #scroll-spacer {
+            height: 1100vh;
+            width: 100%;
+            position: relative;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Fixed full-bleed 3D WebGL exhibition stage */
+        #exhibition-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 1;
+            display: block;
+            cursor: grab;
+            touch-action: pan-y;
+        }
+
+        #exhibition-canvas:active {
+            cursor: grabbing;
+        }
+
+        .gallery-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(circle at 68% 48%, transparent 45%, rgba(21, 23, 28, 0.045) 100%);
+        }
+
+        .bg-year-watermark {
+            position: fixed;
+            left: clamp(1.5rem, 4.5vw, 4.5rem);
+            top: clamp(2.2rem, 7vh, 5rem);
+            z-index: 2;
+            pointer-events: none;
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 14vw, 12.5rem);
+            line-height: 0.88;
+            letter-spacing: -0.04em;
+            color: var(--ink-primary);
+            opacity: 0.048;
+            transition: opacity 0.45s ease;
+            user-select: none;
+        }
+
+        /* =========================================================
+           EDITORIAL FOREGROUND LAYER (PURE TYPOGRAPHY + MEDALLIONS)
+           ========================================================= */
+        .editorial-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            padding: clamp(1.25rem, 4vw, 4.5rem);
+        }
+
+        .editorial-column {
+            width: 100%;
+            max-width: min(465px, 43vw);
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.5rem, 1.15vh, 0.95rem);
+            transition: opacity 0.35s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+        }
+
+        .editorial-column.is-transitioning {
+            opacity: 0.12;
+            transform: translateY(10px);
+        }
+
+        .chapter-kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: clamp(0.68rem, 0.82vw, 0.78rem);
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .chapter-rule {
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .chapter-title {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: clamp(2.15rem, 4.1vw, 3.65rem);
+            line-height: 1.01;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+        }
+
+        .chapter-title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .chapter-lead {
+            font-size: clamp(0.88rem, 1.1vw, 1rem);
+            line-height: 1.5;
+            color: var(--ink-secondary);
+            max-width: 38ch;
+        }
+
+        /* Editorial Scientist Portrait Medallions */
+        .portrait-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.95rem;
+            padding: 0.2rem 0;
+        }
+
+        .portrait-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .portrait-badge img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 1px solid var(--hairline);
+            filter: grayscale(100%) sepia(14%) contrast(1.06);
+            transition: filter 0.35s ease, transform 0.35s var(--ease-editorial), border-color 0.35s ease;
+            background: #e5e2dc;
+        }
+
+        .portrait-badge:hover img {
+            filter: grayscale(0%) sepia(0%) contrast(1.02);
+            transform: scale(1.06);
+            border-color: var(--accent);
+        }
+
+        .portrait-meta {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .portrait-name {
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .portrait-role {
+            font-size: 0.69rem;
+            color: var(--ink-muted);
+        }
+
+        /* Clean hairline key points */
+        .facts-list {
+            list-style: none;
+            border-top: 1px solid var(--hairline);
+            margin-top: 0.1rem;
+        }
+
+        .fact-item {
+            padding: clamp(0.45rem, 0.95vh, 0.74rem) 0;
+            border-bottom: 1px solid var(--hairline);
+            display: grid;
+            grid-template-columns: 78px 1fr;
+            gap: 0.75rem;
+            align-items: baseline;
+        }
+
+        .fact-tag {
+            font-size: 0.71rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .fact-copy {
+            font-size: clamp(0.79rem, 0.98vw, 0.9rem);
+            line-height: 1.42;
+            color: var(--ink-secondary);
+        }
+
+        .fact-copy strong {
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 1.25rem;
+            border-top: 1px solid var(--hairline);
+            margin-top: 0.1rem;
+        }
+
+        .facts-grid .fact-cell {
+            padding: clamp(0.42rem, 0.88vh, 0.68rem) 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .fact-cell-title {
+            font-size: clamp(0.79rem, 0.98vw, 0.89rem);
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-bottom: 0.14rem;
+        }
+
+        .fact-cell-title span {
+            color: var(--accent);
+            font-weight: 600;
+            margin-right: 0.3rem;
+        }
+
+        .fact-cell-desc {
+            font-size: clamp(0.74rem, 0.88vw, 0.82rem);
+            line-height: 1.36;
+            color: var(--ink-secondary);
+        }
+
+        /* Cover Metadata & Scroll Cue */
+        .cover-byline {
+            padding: 0.65rem 0;
+            border-top: 1px solid var(--hairline);
+            border-bottom: 1px solid var(--hairline);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+
+        .editable-field {
+            padding: 0.15rem 0.3rem;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .edit-mode .editable-field {
+            background: rgba(154, 107, 47, 0.1);
+            box-shadow: 0 0 0 1px var(--accent);
+            cursor: text;
+        }
+
+        .scroll-cue {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.15rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-primary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem 0;
+            min-height: 44px;
+        }
+
+        .scroll-cue-line {
+            width: 34px;
+            height: 1px;
+            background: var(--ink-primary);
+            transition: width 0.35s var(--ease-editorial);
+        }
+
+        .scroll-cue:hover .scroll-cue-line {
+            width: 52px;
+        }
+
+        .stat-callout {
+            display: flex;
+            align-items: baseline;
+            gap: 0.85rem;
+            padding: 0.25rem 0 0.4rem;
+        }
+
+        .stat-big {
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 4.7vw, 3.9rem);
+            line-height: 0.92;
+            color: var(--accent);
+        }
+
+        .stat-note {
+            font-size: 0.84rem;
+            line-height: 1.35;
+            color: var(--ink-secondary);
+        }
+
+        /* =========================================================
+           MUSEUM 3D EXPERIMENT PLATE (BOTTOM-RIGHT GALLERY CARD)
+           ========================================================= */
+        .exhibit-plate {
+            position: fixed;
+            right: clamp(1.25rem, 4vw, 4.5rem);
+            bottom: clamp(2.6rem, 5.2vh, 3.2rem);
+            z-index: 22;
+            width: 176px;
+            padding: 6px;
+            border-radius: 10px;
+            background: rgba(252, 250, 246, 0.92);
+            border: 1px solid var(--hairline);
+            box-shadow: 0 14px 34px -14px rgba(21, 23, 28, 0.24);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .exhibit-plate:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 18px 40px -12px rgba(21, 23, 28, 0.3);
+        }
+
+        .exhibit-plate img {
+            width: 100%;
+            height: 106px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            background: #101522;
+        }
+
+        .exhibit-plate-cap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 5px;
+            padding: 0 2px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--ink-primary);
+        }
+
+        .exhibit-plate-cap span:last-child {
+            color: var(--accent);
+        }
+
+        /* Museum Lightbox Modal (Press V or Click Plate) */
+        .plate-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: rgba(243, 241, 236, 0.92);
+            backdrop-filter: blur(18px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1.2rem, 4vw, 3rem);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .plate-lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-frame {
+            max-width: min(92vw, 900px);
+            width: 100%;
+            background: #FBF9F5;
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: clamp(0.85rem, 2vw, 1.35rem);
+            box-shadow: 0 30px 80px -20px rgba(21, 23, 28, 0.26);
+        }
+
+        .lightbox-frame img {
+            width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #050811;
+            display: block;
+        }
+
+        .lightbox-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.85rem;
+        }
+
+        .lightbox-title {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            color: var(--ink-primary);
+        }
+
+        .lightbox-desc {
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+        }
+
+        /* =========================================================
+           ARCHITECTURAL RIGHT TIMELINE RAIL & MINIMAL BOTTOM BAR
+           ========================================================= */
+        .timeline-rail {
+            position: fixed;
+            right: clamp(0.85rem, 2.4vw, 2.2rem);
+            top: 46%;
+            transform: translateY(-50%);
+            z-index: 25;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.12rem;
+        }
+
+        .rail-btn {
+            min-height: 28px;
+            padding: 0.15rem 0.45rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: var(--ink-muted);
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            transition: color 0.25s ease;
+        }
+
+        .rail-btn:hover,
+        .rail-btn.active {
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        .rail-tick {
+            width: 12px;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s var(--ease-editorial), background-color 0.3s ease;
+        }
+
+        .rail-btn.active .rail-tick {
+            width: 28px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .bottom-controls {
+            position: fixed;
+            left: clamp(1.25rem, 4vw, 4.5rem);
+            bottom: clamp(0.85rem, 2.4vh, 1.5rem);
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.25rem 0.45rem;
+            border-radius: 999px;
+            background: rgba(243, 241, 236, 0.82);
+            border: 1px solid var(--hairline);
+            backdrop-filter: blur(12px);
+        }
+
+        .ctrl-btn {
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0 0.62rem;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(21, 23, 28, 0.07);
+        }
+
+        .ctrl-btn.is-active {
+            background: var(--ink-primary);
+            color: #F3F1EC;
+        }
+
+        .ctrl-counter {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--ink-secondary);
+            padding: 0 0.4rem;
+            white-space: nowrap;
+        }
+
+        .drag-hint {
+            position: fixed;
+            right: clamp(1.25rem, 4vw, 4.5rem);
+            bottom: clamp(0.85rem, 2.4vh, 1.4rem);
+            z-index: 20;
+            pointer-events: none;
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================================
+           SPEAKER NOTES SHEET
+           ========================================================= */
+        .notes-sheet {
+            position: fixed;
+            left: clamp(1.25rem, 4vw, 4.5rem);
+            bottom: 4.9rem;
+            width: min(560px, calc(100vw - 2.5rem));
+            max-height: 36vh;
+            overflow-y: auto;
+            z-index: 40;
+            padding: 1.15rem 1.35rem;
+            border-radius: 12px;
+            background: rgba(250, 249, 246, 0.96);
+            border: 1px solid var(--hairline);
+            box-shadow: 0 24px 50px -18px rgba(21, 23, 28, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.25s ease, transform 0.3s var(--ease-editorial);
+        }
+
+        .notes-sheet.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .notes-sheet-head {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.45rem;
+        }
+
+        .notes-sheet-body {
+            font-size: 0.9rem;
+            line-height: 1.58;
+            color: var(--ink-primary);
+        }
+
+        /* =========================================================
+           CAPTURE MODE (?capture=N) — CLEAN 3D STUDIO EXPORT
+           ========================================================= */
+        body.capture-mode #scroll-spacer,
+        body.capture-mode .editorial-stage,
+        body.capture-mode .timeline-rail,
+        body.capture-mode .bottom-controls,
+        body.capture-mode .bg-year-watermark,
+        body.capture-mode .drag-hint,
+        body.capture-mode .notes-sheet,
+        body.capture-mode .exhibit-plate,
+        body.capture-mode .plate-lightbox {
+            display: none !important;
+        }
+
+        /* =========================================================
+           RESPONSIVE MOBILE & COMPACT HEIGHTS
+           ========================================================= */
+        @media (max-width: 900px) {
+            .editorial-stage {
+                align-items: flex-end;
+                padding: 1rem 1.15rem 4.7rem;
+                background: linear-gradient(to top, rgba(243, 241, 236, 0.95) 45%, rgba(243, 241, 236, 0.68) 57%, transparent 72%);
+            }
+            .editorial-column {
+                max-width: 100%;
+                gap: 0.42rem;
+            }
+            .chapter-title {
+                font-size: clamp(1.65rem, 7vw, 2.35rem);
+            }
+            .portrait-badge img {
+                width: 34px;
+                height: 34px;
+            }
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline-rail,
+            .drag-hint,
+            .bg-year-watermark,
+            .exhibit-plate {
+                display: none;
+            }
+            .bottom-controls {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 0.7rem;
+                max-width: calc(100vw - 1.2rem);
+                gap: 0.12rem;
+                padding: 0.2rem 0.35rem;
+            }
+            .ctrl-btn {
+                min-width: 40px;
+                padding: 0 0.45rem;
+                font-size: 0.72rem;
+            }
+            #editBtn,
+            #fsBtn {
+                display: none;
+            }
+        }
+
+        @media (max-height: 680px) {
+            .chapter-title {
+                font-size: clamp(1.75rem, 3.5vw, 2.65rem);
+            }
+            .fact-item, .facts-grid .fact-cell {
+                padding: 0.34rem 0;
+            }
+            .exhibit-plate {
+                width: 146px;
+            }
+            .exhibit-plate img {
+                height: 86px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.05s !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-spacer" aria-hidden="true"></div>
+    <canvas id="exhibition-canvas" aria-label="Interactive 3D Exhibition Stage"></canvas>
+    <div class="gallery-vignette" aria-hidden="true"></div>
+    <div class="bg-year-watermark" id="bgWatermark" aria-hidden="true">1950</div>
+
+    <!-- EDITORIAL TEXT OVERLAY -->
+    <main class="editorial-stage" aria-live="polite">
+        <article class="editorial-column" id="editorialColumn"></article>
+    </main>
+
+    <!-- BOTTOM-RIGHT 3D EXPERIMENT PLATE (CLICK OR PRESS V FOR FULL LIGHTBOX) -->
+    <button class="exhibit-plate" id="exhibitPlate" type="button" title="Inspect 3D Experiment Render (V)">
+        <img id="plateThumb" src="./assets/slide-00-cover.png" alt="3D Experiment Render">
+        <div class="exhibit-plate-cap">
+            <span id="plateLabel">Plate 00 · 3D Core</span>
+            <span>Zoom (V) ↗</span>
+        </div>
+    </button>
+
+    <!-- MUSEUM LIGHTBOX MODAL -->
+    <div class="plate-lightbox" id="plateLightbox" role="dialog" aria-modal="true" aria-label="3D Experiment Render">
+        <div class="lightbox-frame">
+            <img id="lightboxImg" src="./assets/slide-00-cover.png" alt="3D Experiment Visualization">
+            <div class="lightbox-bar">
+                <div>
+                    <div class="lightbox-title" id="lightboxTitle">Experiment Render</div>
+                    <div class="lightbox-desc" id="lightboxDesc">High-resolution 3D studio plate</div>
+                </div>
+                <button class="ctrl-btn is-active" id="closeLightboxBtn" type="button">Close (Esc)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT TIMELINE RAIL -->
+    <nav class="timeline-rail" id="timelineRail" aria-label="Era Timeline"></nav>
+
+    <!-- BOTTOM MINIMAL NAVIGATION -->
+    <nav class="bottom-controls" aria-label="Presentation Controls">
+        <button class="ctrl-btn" id="prevBtn" type="button" aria-label="Previous chapter">←</button>
+        <span class="ctrl-counter" id="slideCounter">01 / 11</span>
+        <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Next chapter">→</button>
+        <button class="ctrl-btn" id="soundBtn" type="button" title="Toggle Sound Effects (S)">Sound: On</button>
+        <button class="ctrl-btn" id="plateBtn" type="button" title="3D Experiment Plate (V)">Plate</button>
+        <button class="ctrl-btn" id="notesBtn" type="button" title="Speaker Notes (N)">Notes</button>
+        <button class="ctrl-btn" id="editBtn" type="button" title="Edit Cover Name (E)">Edit</button>
+        <button class="ctrl-btn" id="fsBtn" type="button" title="Fullscreen (F)">⛶</button>
+    </nav>
+
+    <div class="drag-hint" aria-hidden="true">Scroll to Explore • Drag 3D Exhibit to Rotate</div>
+
+    <!-- SPEAKER NOTES SHEET -->
+    <aside class="notes-sheet" id="notesSheet" aria-label="Speaker Notes" aria-hidden="true">
+        <div class="notes-sheet-head" id="notesHead">Speaker Notes</div>
+        <div class="notes-sheet-body" id="notesBody"></div>
+    </aside>
+
+    <!-- Local Three.js UMD bundle (works 100% offline) -->
+    <script src="./lib/three.min.js"></script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =========================================================
+           1. EXHIBITION CHAPTER DATA (ALL 11 SLIDES + PORTRAITS + PLATES)
+           ========================================================= */
+        const CHAPTERS = [
+            {
+                era: 'Cover',
+                watermark: '76 YRS',
+                bg: '#F3F1EC',
+                accent: '#9A6B2F',
+                chime: [293.66, 440.0],
+                kicker: '1950 — 2026 • Exhibition',
+                title: 'The Evolution of <em>Artificial Intelligence</em>',
+                lead: 'From Alan Turing’s foundational question to autonomous agents and scientific discovery.',
+                plateImg: './assets/slide-00-cover.png',
+                plateLabel: 'Plate 00 · Neural Core',
+                plateTitle: 'Chronicle of Machine Intelligence (1950–2026)',
+                plateDesc: 'Translucent neural sculpture bridging mechanical logic and modern autonomous intelligence.',
+                isCover: true,
+                notes: "Welcome everyone. Today we walk through a 76-year 3D exhibition tracing the evolution of Artificial Intelligence—from Alan Turing's 1950 theoretical question to the autonomous agentic systems reshaping software engineering and scientific discovery in 2025 and 2026."
+            },
+            {
+                era: '1950',
+                watermark: '1950',
+                bg: '#F3F1EC',
+                accent: '#9A6B2F',
+                chime: [329.63, 493.88],
+                kicker: '01 • Foundational Question',
+                title: 'Can Machines <em>Think?</em>',
+                lead: 'Alan Turing reframed intelligence from abstract philosophy into testable computation.',
+                plateImg: './assets/slide-01-turing.png',
+                plateLabel: 'Plate 01 · Turing Rotor',
+                plateTitle: 'The Turing Machine & Imitation Game (1950)',
+                plateDesc: '3D study of electromechanical rotors, logic tape ribbons, and computational thought.',
+                scientists: [
+                    { img: './assets/scientists/turing.jpg', name: 'Alan Turing', role: 'Mathematician • 1950 Mind Paper' }
+                ],
+                facts: [
+                    { tag: '1950', text: '<strong>Alan Turing</strong> posed the historic question in <em>Computing Machinery and Intelligence</em>.' },
+                    { tag: 'Paradigm', text: '<strong>Dawn of Intelligent Machines</strong> framed thought as symbol manipulation.' },
+                    { tag: 'Benchmark', text: '<strong>The Turing Test</strong> (<em>Imitation Game</em>) evaluates human-like dialogue.' }
+                ],
+                notes: "In 1950, Alan Turing published 'Computing Machinery and Intelligence' in Mind. Rather than debating abstract definitions of consciousness, he proposed the Imitation Game—now called the Turing Test—asking whether a machine could converse indistinguishably from a human."
+            },
+            {
+                era: '1956',
+                watermark: '1956',
+                bg: '#F2EFE9',
+                accent: '#A16207',
+                chime: [349.23, 523.25],
+                kicker: '02 • Symbolic AI Era',
+                title: 'Birth of <em>Artificial Intelligence</em>',
+                lead: 'Logic, formal symbols, and list processing laid the first architectural foundations.',
+                plateImg: './assets/slide-02-symbolic.png',
+                plateLabel: 'Plate 02 · Symbolic Tree',
+                plateTitle: 'Dartmouth Conference & LISP Architecture (1956–1970)',
+                plateDesc: '3D crystalline logic hierarchy representing symbolic rules and formal inference.',
+                scientists: [
+                    { img: './assets/scientists/mccarthy.jpg', name: 'John McCarthy', role: 'Dartmouth Co-Founder • Creator of LISP' }
+                ],
+                facts: [
+                    { tag: '1956 USA', text: '<strong>Dartmouth Conference</strong> formally established AI as a scientific field.' },
+                    { tag: '1956–70', text: '<strong>Symbolic AI Era</strong> modeled human reasoning with formal rules and logic.' },
+                    { tag: '1958', text: '<strong>Birth of LISP</strong> by John McCarthy became the language of early AI.' }
+                ],
+                notes: "In the summer of 1956, John McCarthy, Marvin Minsky, Claude Shannon, and Nathaniel Rochester convened the Dartmouth Conference, officially coining 'Artificial Intelligence.' This launched the Symbolic AI era (1956–1970), powered by McCarthy's 1958 language LISP."
+            },
+            {
+                era: '1959',
+                watermark: '1966',
+                bg: '#F1F2F4',
+                accent: '#1E4FD6',
+                chime: [392.0, 587.33],
+                kicker: '03 • Early Breakthroughs',
+                title: 'Pioneers of <em>Learning &amp; Robotics</em>',
+                lead: 'Machines began playing games, solving proofs, conversing, and navigating rooms.',
+                plateImg: './assets/slide-03-pioneers.png',
+                plateLabel: 'Plate 03 · Shakey Robot',
+                plateTitle: 'Shakey the Robot & Early Pioneers (1959–1966)',
+                plateDesc: '3D visualization of SRI’s Shakey mobile robot scanning and planning in physical space.',
+                scientists: [
+                    { img: './assets/scientists/simon.jpg', name: 'Herbert A. Simon', role: 'General Problem Solver (1959)' },
+                    { img: './assets/scientists/weizenbaum.jpg', name: 'Joseph Weizenbaum', role: 'Creator of ELIZA (1966)' }
+                ],
+                grid: [
+                    { tag: '1959', title: 'Machine Learning', desc: 'Term coined by Arthur Samuel for self-improving checkers.' },
+                    { tag: '1959', title: 'General Problem Solver', desc: 'Newell, Shaw &amp; Simon’s means-ends reasoning engine.' },
+                    { tag: '1966', title: 'ELIZA Program', desc: 'Joseph Weizenbaum’s pioneering conversational therapist.' },
+                    { tag: '1966–72', title: 'Shakey the Robot', desc: 'First mobile robot to perceive rooms and plan physical actions.' }
+                ],
+                notes: "Between 1959 and 1966, pioneers proved machines could learn, reason, converse, and move: Arthur Samuel coined 'Machine Learning' with checkers; Newell, Shaw, and Simon built the General Problem Solver; Joseph Weizenbaum created ELIZA in 1966; and SRI built Shakey, the first mobile robot to reason about physical actions."
+            },
+            {
+                era: '1970',
+                watermark: '1973',
+                bg: '#ECF1F5',
+                accent: '#2E6F8E',
+                chime: [261.63, 392.0],
+                kicker: '04 • First AI Winter',
+                title: 'The First <em>AI Winter</em>',
+                lead: 'Early optimism froze against 1970s hardware ceilings and mathematical bottlenecks.',
+                plateImg: './assets/slide-04-winter1.png',
+                plateLabel: 'Plate 04 · First Freeze',
+                plateTitle: 'The First AI Winter & Lighthill Report (1970–1980)',
+                plateDesc: '3D frozen silicon crystal symbolizing stalled compute, memory ceilings, and funding cuts.',
+                scientists: [
+                    { img: './assets/scientists/lighthill.jpg', name: 'Sir James Lighthill', role: '1973 UK Government Report Author' }
+                ],
+                grid: [
+                    { tag: '01', title: 'Weak Compute', desc: 'Processors lacked speed for complex inference.' },
+                    { tag: '02', title: 'Limited Memory', desc: 'Tight RAM blocked rich knowledge storage.' },
+                    { tag: '03', title: 'Knowledge Limits', desc: 'Human common sense resisted rigid rules.' },
+                    { tag: '04', title: 'Brittle Edge Cases', desc: 'Systems broke on unexpected inputs.' },
+                    { tag: '05', title: 'Search Explosion', desc: 'Combinatorial growth crippled search trees.' },
+                    { tag: '1973', title: 'UK Lighthill Report', desc: 'Government review slashed research grants.' }
+                ],
+                notes: "By the 1970s, early optimism collided with hardware reality, causing the First AI Winter (1970–1980). Computers lacked processing speed and memory, human common-sense knowledge resisted formal rules, combinatorial explosion crippled search, and the 1973 UK Lighthill Report triggered major funding cuts."
+            },
+            {
+                era: '1980s',
+                watermark: '1980s',
+                bg: '#EEF3F0',
+                accent: '#1A6B4E',
+                chime: [329.63, 493.88],
+                kicker: '05 • The Comeback',
+                title: 'Revival &amp; <em>Expert Systems</em>',
+                lead: 'Narrow, high-value domain rules restored industrial confidence in artificial intelligence.',
+                plateImg: './assets/slide-05-expert.png',
+                plateLabel: 'Plate 05 · MYCIN Core',
+                plateTitle: 'Stanford MYCIN & Expert Systems (1980s)',
+                plateDesc: '3D bio-diagnostic sphere modeling rule-based clinical antibiotic inference.',
+                scientists: [
+                    { img: './assets/scientists/feigenbaum.jpg', name: 'Edward Feigenbaum', role: 'Pioneer of Expert Systems • Stanford' }
+                ],
+                facts: [
+                    { tag: 'Revival', text: '<strong>Return of AI</strong> via practical IF–THEN expert rule engines.' },
+                    { tag: 'Stanford', text: '<strong>MYCIN System</strong> diagnosed blood infections and prescribed antibiotics.' },
+                    { tag: 'Limit', text: '<strong>Key Bottleneck:</strong> hand-crafted rules could not learn or adapt.' }
+                ],
+                notes: "AI rebounded in the 1980s through Expert Systems—narrow IF–THEN rule engines tailored to high-value domains. Stanford's MYCIN proved computers could diagnose blood infections and recommend antibiotics accurately, though rigid hand-coded rules still could not learn or adapt outside narrow boundaries."
+            },
+            {
+                era: '1987',
+                watermark: '1987',
+                bg: '#EDF0F4',
+                accent: '#B84A39',
+                chime: [246.94, 369.99],
+                kicker: '06 • Second AI Winter',
+                title: 'The Second <em>AI Winter</em>',
+                lead: 'As rulebases grew, specialized AI systems entered a steep decline under maintenance and hardware costs.',
+                plateImg: './assets/slide-06-winter2.png',
+                plateLabel: 'Plate 06 · Steep Decline',
+                plateTitle: 'The Second AI Winter (Late 1980s–1993)',
+                plateDesc: '3D descending architectural staircase illustrating the collapse of LISP hardware & brittle rulebases.',
+                grid: [
+                    { tag: '01', title: 'Hard to Maintain', desc: 'Thousands of manual rules conflicted during updates.' },
+                    { tag: '02', title: 'Costly Hardware', desc: 'Specialized LISP machines lost to affordable PCs.' },
+                    { tag: '03', title: 'Limited Scalability', desc: 'Engineering effort exploded with domain size.' },
+                    { tag: '04', title: 'No Domain Transfer', desc: 'Knowledge could not generalize across fields.' }
+                ],
+                notes: "By the late 1980s, Expert Systems hit a wall, triggering the Second AI Winter. Represented here by the descending staircase, massive rulebases became brittle and costly to maintain, specialized LISP machines were undercut by faster personal computers, and knowledge failed to transfer across domains."
+            },
+            {
+                era: '1990',
+                watermark: '1997',
+                bg: '#F1F3F8',
+                accent: '#1E4FD6',
+                chime: [392.0, 587.33],
+                kicker: '07 • Statistical AI',
+                title: 'Math, Data &amp; <em>Deep Blue</em>',
+                lead: 'Probability replaced hand-coded logic, fueled by the explosion of digital data.',
+                plateImg: './assets/slide-07-statistical.png',
+                plateLabel: 'Plate 07 · Deep Blue',
+                plateTitle: 'IBM Deep Blue vs. Kasparov (1997)',
+                plateDesc: '3D chess knight hovering over a statistical probability wave mesh.',
+                scientists: [
+                    { img: './assets/scientists/kasparov.jpg', name: 'Garry Kasparov', role: 'World Chess Champion (1997 Match)' }
+                ],
+                facts: [
+                    { tag: '1990s', text: '<strong>Statistical Shift</strong> embraced probability and mathematical learning.' },
+                    { tag: '1997', text: '<strong>IBM Deep Blue</strong> defeated Garry Kasparov at 200M moves/sec.' },
+                    { tag: '2000–09', text: '<strong>Digital Data Boom</strong> supplied internet-scale training corpora.' }
+                ],
+                notes: "From 1990 to 2009, AI pivoted away from hand-written logic toward probability, statistics, and mathematical learning. In 1997, IBM Deep Blue evaluated 200 million positions per second to defeat World Chess Champion Garry Kasparov, and the 2000s internet boom supplied massive digital datasets."
+            },
+            {
+                era: '2022',
+                watermark: '2022',
+                bg: '#F3F2F7',
+                accent: '#4338CA',
+                chime: [440.0, 659.25],
+                kicker: '08 • Generative AI',
+                title: 'The <em>GPT Revolution</em>',
+                lead: 'Scaled transformer models turned natural language into a universal computing interface.',
+                plateImg: './assets/slide-08-gpt.png',
+                plateLabel: 'Plate 08 · Neural Scale',
+                plateTitle: 'GPT Family & 100M User Breakthrough (2022)',
+                plateDesc: '3D neural hypersphere paired with physical extruding adoption pillars.',
+                scientists: [
+                    { img: './assets/scientists/hinton.jpg', name: 'Geoffrey Hinton', role: 'Godfather of Deep Learning • Nobel 2024' },
+                    { img: './assets/scientists/altman.jpg', name: 'Sam Altman', role: 'OpenAI CEO • ChatGPT Era' }
+                ],
+                stat: { num: '100M', label: 'Users in 2 months — vs. TikTok (9 mo) &amp; Instagram (30 mo) shown in 3D.' },
+                facts: [
+                    { tag: 'GPT Family', text: '<strong>Transformer Scaling</strong> unlocked fluent synthesis and zero-shot tasks.' },
+                    { tag: 'Nov 2022', text: '<strong>ChatGPT Launch</strong> sparked the fastest consumer adoption in history.' }
+                ],
+                notes: "Building on transformer architectures, the GPT family scaled language modeling to unprecedented heights. When ChatGPT launched in November 2022, it reached 100 million monthly active users in just two months—outpacing TikTok (9 months) and Instagram (30 months) to ignite the mainstream Generative AI era."
+            },
+            {
+                era: '2023',
+                watermark: '2024',
+                bg: '#F4F2F6',
+                accent: '#7E22CE',
+                chime: [493.88, 739.99],
+                kicker: '09 • Multimodal &amp; Reasoning',
+                title: 'Gemini &amp; <em>Beyond Text</em>',
+                lead: 'Models unified sight, sound, video synthesis, and deliberate step-by-step reasoning.',
+                plateImg: './assets/slide-09-multimodal.png',
+                plateLabel: 'Plate 09 · Optical Prism',
+                plateTitle: 'Gemini Native Multimodality & 2024 Capabilities',
+                plateDesc: '3D optical dispersion prism unifying audio waves, reasoning crystals, and video frames.',
+                scientists: [
+                    { img: './assets/scientists/hassabis.jpg', name: 'Demis Hassabis', role: 'Google DeepMind CEO • Nobel 2024' }
+                ],
+                grid: [
+                    { tag: 'Dec 2023', title: 'Gemini Launch', desc: 'Native multimodality across text, vision, audio &amp; code.' },
+                    { tag: '2024', title: 'Real-Time Voice', desc: 'Fluid, expressive low-latency spoken dialogue.' },
+                    { tag: 'Thinking', title: 'Reasoning Models', desc: 'Deliberate step-by-step problem verification.' },
+                    { tag: 'Video', title: 'AI Video Synthesis', desc: 'Photorealistic motion for cinema &amp; simulation.' }
+                ],
+                notes: "In December 2023, Google introduced Gemini as a natively multimodal model unifying text, image, audio, video, and code. Throughout 2024, AI leapt beyond text with fluid real-time voice conversations, deliberate test-time reasoning models, and photorealistic video generation for cinema and simulation."
+            },
+            {
+                era: '2025–26',
+                watermark: '2026',
+                bg: '#F4F2EC',
+                accent: '#1A6B4E',
+                chime: [523.25, 783.99],
+                kicker: '10 • Agentic AI &amp; Science',
+                title: 'Autonomous <em>Agents &amp; Science</em>',
+                lead: 'AI evolved from answering prompts to planning tools, writing software, and accelerating discovery.',
+                plateImg: './assets/slide-10-agentic.png',
+                plateLabel: 'Plate 10 · Agentic Horizon',
+                plateTitle: 'Autonomous Agents & Stanford AI Index 2026',
+                plateDesc: '3D constellation of autonomous agents accelerating software engineering and science.',
+                scientists: [
+                    { img: './assets/scientists/feifeili.jpg', name: 'Fei-Fei Li', role: 'Stanford HAI Co-Director • AI Index 2026' }
+                ],
+                grid: [
+                    { tag: '2025', title: 'Chatbots → Agents', desc: 'Autonomous planning &amp; AI-assisted software engineering.' },
+                    { tag: '2026', title: 'Agentic Adoption', desc: '88% org adoption; +280% growth in agentic job demand.' },
+                    { tag: 'Science', title: '80,150 AI Papers', desc: '+26% YoY surge across biology, weather &amp; astronomy.' },
+                    { tag: 'Stanford 2026', title: 'Jagged Frontier', desc: 'PhD-level theory speed; autonomous lab work still matures.' }
+                ],
+                notes: "2025 marked a decisive shift from passive chatbots to autonomous agents—transforming workflows and launching AI-assisted software engineering. In 2026, agentic AI reached 88% enterprise adoption with +280% job-demand growth, while Stanford's 2026 AI Index recorded ~80,150 natural-science AI papers (+26% YoY)—highlighting both massive scientific acceleration and the 'jagged frontier' before full lab autonomy."
+            }
+        ];
+
+        /* =========================================================
+           2. PROCEDURAL STUDIO SOUND ENGINE (WEB AUDIO API)
+           ========================================================= */
+        class SoundEngine {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+                this.master = null;
+                this.lastSwell = 0;
+            }
+
+            ensureContext() {
+                if (!this.enabled) return false;
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return false;
+                    this.ctx = new AC();
+                    this.master = this.ctx.createGain();
+                    this.master.gain.value = 0.16;
+                    this.master.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+                return this.ctx.state === 'running';
+            }
+
+            playClick(pitch = 620) {
+                if (!this.ensureContext()) return;
+                const t = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(pitch, t);
+                osc.frequency.exponentialRampToValueAtTime(140, t + 0.045);
+                gain.gain.setValueAtTime(0.18, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+                osc.connect(gain);
+                gain.connect(this.master);
+                osc.start(t);
+                osc.stop(t + 0.055);
+            }
+
+            playEraChime(freqs) {
+                if (!this.ensureContext() || !freqs) return;
+                const t = this.ctx.currentTime;
+                this.playClick(540);
+                freqs.forEach((f, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, t + idx * 0.065);
+                    gain.gain.setValueAtTime(0.0001, t + idx * 0.065);
+                    gain.gain.linearRampToValueAtTime(0.12 / (idx + 1), t + idx * 0.065 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.065 + 0.55);
+                    osc.connect(gain);
+                    gain.connect(this.master);
+                    osc.start(t + idx * 0.065);
+                    osc.stop(t + idx * 0.065 + 0.6);
+                });
+            }
+
+            playScrollAir(velocity) {
+                const now = performance.now();
+                if (!this.enabled || velocity < 0.015 || now - this.lastSwell < 260) return;
+                if (!this.ensureContext()) return;
+                this.lastSwell = now;
+                const t = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(180 + Math.min(240, velocity * 3000), t);
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(0.04, t + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+                osc.connect(gain);
+                gain.connect(this.master);
+                osc.start(t);
+                osc.stop(t + 0.24);
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                if (this.enabled) {
+                    this.ensureContext();
+                    this.playClick(760);
+                }
+                return this.enabled;
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        /* =========================================================
+           3. HEADLESS CAPTURE MODE CHECK
+           ========================================================= */
+        const urlParams = new URLSearchParams(window.location.search);
+        const captureParam = urlParams.get('capture');
+        const captureIndex = captureParam !== null ? Math.max(0, Math.min(10, parseInt(captureParam, 10) || 0)) : null;
+        if (captureIndex !== null) {
+            document.body.classList.add('capture-mode');
+            sound.enabled = false;
+        }
+
+        /* =========================================================
+           4. PHYSICALLY-LIT THREE.JS EXHIBITION ENGINE
+           ========================================================= */
+        const canvas = document.getElementById('exhibition-canvas');
+        const renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: false,
+            powerPreference: 'high-performance',
+            preserveDrawingBuffer: captureIndex !== null
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+        const bgColor = new THREE.Color('#F3F1EC');
+        scene.background = bgColor;
+        scene.fog = new THREE.FogExp2('#F3F1EC', 0.055);
+
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
+
+        // Procedural Softbox Studio Environment
+        (function buildStudioEnv() {
+            const pmrem = new THREE.PMREMGenerator(renderer);
+            const envScene = new THREE.Scene();
+            envScene.background = new THREE.Color('#E8E4DC');
+
+            const softboxMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const softboxMat2 = new THREE.MeshBasicMaterial({ color: 0xfff3dd });
+            const darkWallMat = new THREE.MeshBasicMaterial({ color: 0x3b4252 });
+
+            const topBox = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), softboxMat1);
+            topBox.position.set(0, 8, 0);
+            topBox.rotation.x = Math.PI / 2;
+
+            const sideWarm = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), softboxMat2);
+            sideWarm.position.set(8, 2, 4);
+            sideWarm.lookAt(0, 0, 0);
+
+            const rimDark = new THREE.Mesh(new THREE.PlaneGeometry(16, 10), darkWallMat);
+            rimDark.position.set(-8, 1, -4);
+            rimDark.lookAt(0, 0, 0);
+
+            envScene.add(topBox, sideWarm, rimDark);
+            scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+            pmrem.dispose();
+        })();
+
+        const hemiLight = new THREE.HemisphereLight('#FFFDF9', '#C7C1B6', 0.88);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight('#FFF7EA', 1.48);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 28;
+        keyLight.shadow.camera.left = -6;
+        keyLight.shadow.camera.right = 6;
+        keyLight.shadow.camera.top = 6;
+        keyLight.shadow.camera.bottom = -6;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+        scene.add(keyLight.target);
+
+        const fillLight = new THREE.DirectionalLight('#DCE7F7', 0.56);
+        scene.add(fillLight);
+
+        const MAT = {
+            brass: new THREE.MeshStandardMaterial({ color: '#B4833E', metalness: 0.88, roughness: 0.22 }),
+            darkBrass: new THREE.MeshStandardMaterial({ color: '#6E5023', metalness: 0.85, roughness: 0.34 }),
+            chrome: new THREE.MeshStandardMaterial({ color: '#E2E6EC', metalness: 0.94, roughness: 0.14 }),
+            slate: new THREE.MeshStandardMaterial({ color: '#47505E', metalness: 0.45, roughness: 0.38 }),
+            obsidian: new THREE.MeshStandardMaterial({ color: '#1F242D', metalness: 0.35, roughness: 0.4 }),
+            porcelain: new THREE.MeshStandardMaterial({ color: '#FBF9F5', metalness: 0.05, roughness: 0.26 }),
+            warmStone: new THREE.MeshStandardMaterial({ color: '#DDD7CB', metalness: 0.05, roughness: 0.62 }),
+            cobalt: new THREE.MeshStandardMaterial({ color: '#1E4FD6', metalness: 0.3, roughness: 0.26 }),
+            sage: new THREE.MeshStandardMaterial({ color: '#1A6B4E', metalness: 0.25, roughness: 0.3 }),
+            terracotta: new THREE.MeshStandardMaterial({ color: '#B84A39', metalness: 0.25, roughness: 0.34 }),
+            indigo: new THREE.MeshStandardMaterial({ color: '#4338CA', metalness: 0.35, roughness: 0.25 }),
+            violet: new THREE.MeshStandardMaterial({ color: '#7E22CE', metalness: 0.3, roughness: 0.25 }),
+            glass: new THREE.MeshPhysicalMaterial({
+                color: '#FFFFFF',
+                metalness: 0.05,
+                roughness: 0.08,
+                clearcoat: 1.0,
+                transparent: true,
+                opacity: 0.52
+            }),
+            ice: new THREE.MeshPhysicalMaterial({
+                color: '#CFE6F5',
+                metalness: 0.08,
+                roughness: 0.14,
+                clearcoat: 1.0,
+                transparent: true,
+                opacity: 0.68
+            }),
+            shadowFloor: new THREE.ShadowMaterial({ opacity: 0.11 })
+        };
+
+        function enableShadows(obj) {
+            obj.traverse((child) => {
+                if (child.isMesh && child.material !== MAT.shadowFloor && child.material !== MAT.glass && child.material !== MAT.ice) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                }
+            });
+        }
+
+        function createShadowDisc() {
+            const disc = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), MAT.shadowFloor);
+            disc.rotation.x = -Math.PI / 2;
+            disc.position.y = -2.05;
+            disc.receiveShadow = true;
+            return disc;
+        }
+
+        /* =========================================================
+           5. SCULPT ALL 11 BESPOKE 3D EXHIBITS
+           ========================================================= */
+        const EXHIBIT_SPACING = 28;
+        const exhibits = [];
+
+        function createExhibitAnchor(idx) {
+            const root = new THREE.Group();
+            const baseX = 2.05;
+            const baseZ = -idx * EXHIBIT_SPACING;
+            root.position.set(baseX, 0, baseZ);
+            root.add(createShadowDisc());
+
+            const spinGroup = new THREE.Group();
+            root.add(spinGroup);
+            scene.add(root);
+
+            const ex = { idx, root, spinGroup, baseX, baseZ, update: null };
+            exhibits.push(ex);
+            return ex;
+        }
+
+        // --- EXHIBIT 0: KINETIC BRASS CHRONOMETER / ASTROLABE ---
+        (function buildExhibit0() {
+            const ex = createExhibitAnchor(0);
+            const g = ex.spinGroup;
+
+            const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.055, 24, 96), MAT.brass);
+            const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.34, 0.045, 24, 96), MAT.obsidian);
+            const r3 = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.04, 24, 84), MAT.chrome);
+            const r4 = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.03, 20, 64), MAT.brass);
+            r2.rotation.x = Math.PI * 0.35;
+            r3.rotation.y = Math.PI * 0.4;
+            r4.rotation.x = -Math.PI * 0.3;
+
+            const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 1), MAT.glass);
+            const innerCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), MAT.brass);
+
+            for (let i = 0; i < 12; i++) {
+                const a = (i / 12) * Math.PI * 2;
+                const tick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.13, 12), MAT.darkBrass);
+                tick.position.set(Math.cos(a) * 1.8, Math.sin(a) * 1.8, 0);
+                tick.rotation.z = a + Math.PI / 2;
+                g.add(tick);
+            }
+
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.3, 0.16, 48), MAT.warmStone);
+            base.position.y = -1.96;
+            g.add(r1, r2, r3, r4, core, innerCore, base);
+            enableShadows(g);
+
+            ex.update = (t) => {
+                r1.rotation.y = t * 0.32;
+                r2.rotation.x = Math.PI * 0.35 + t * 0.44;
+                r2.rotation.y = t * 0.2;
+                r3.rotation.y = Math.PI * 0.4 - t * 0.55;
+                r3.rotation.z = t * 0.25;
+                r4.rotation.x = -Math.PI * 0.3 + t * 0.68;
+                core.rotation.y = -t * 0.5;
+                innerCore.rotation.y = t * 0.9;
+            };
+        })();
+
+        // --- EXHIBIT 1: 1950 TURING ROTOR, REELS & READ BRIDGE ---
+        (function buildExhibit1() {
+            const ex = createExhibitAnchor(1);
+            const g = ex.spinGroup;
+
+            const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.58, 48), MAT.chrome);
+            drum.rotation.z = Math.PI / 2;
+            g.add(drum);
+
+            function makeGear(radius, teeth, mat) {
+                const gear = new THREE.Group();
+                const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.11, 36), mat);
+                gear.add(disc);
+                for (let i = 0; i < teeth; i++) {
+                    const a = (i / teeth) * Math.PI * 2;
+                    const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.15), mat);
+                    tooth.position.set(Math.cos(a) * (radius + 0.05), 0, Math.sin(a) * (radius + 0.05));
+                    tooth.rotation.y = -a;
+                    gear.add(tooth);
+                }
+                return gear;
+            }
+
+            const gearL = makeGear(0.98, 18, MAT.brass);
+            gearL.rotation.z = Math.PI / 2;
+            gearL.position.x = -0.44;
+
+            const gearR = makeGear(0.62, 12, MAT.darkBrass);
+            gearR.rotation.z = Math.PI / 2;
+            gearR.position.set(0.55, -0.75, 0.72);
+
+            // Dual spinning tape reels
+            const reelL = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.08, 16, 40), MAT.obsidian);
+            reelL.position.set(-1.15, 0.9, -0.35);
+            const reelR = reelL.clone();
+            reelR.position.set(1.15, 0.9, -0.35);
+
+            // Read/write bridge arch + vacuum filaments
+            const arch = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.05, 16, 48, Math.PI), MAT.chrome);
+            arch.position.set(0, 0.55, 0.35);
+
+            const pts = [];
+            for (let i = 0; i <= 40; i++) {
+                const u = (i / 40) * Math.PI * 2.2 - 1.1;
+                pts.push(new THREE.Vector3(Math.sin(u * 1.4) * 0.9, Math.sin(u) * 0.7 + 0.92, Math.cos(u) * 1.55));
+            }
+            const tape = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 72, 0.07, 12, false), MAT.porcelain);
+
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.5, 0.44), MAT.obsidian);
+            head.position.set(0, 1.32, 0.82);
+            const lens = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 24), MAT.brass);
+            lens.position.set(0, 1.32, 1.04);
+
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.18, 1.8), MAT.warmStone);
+            plinth.position.y = -1.96;
+
+            g.add(gearL, gearR, reelL, reelR, arch, tape, head, lens, plinth);
+            enableShadows(g);
+
+            ex.update = (t) => {
+                drum.rotation.x = t * 0.45;
+                gearL.rotation.x = t * 0.45;
+                gearR.rotation.x = -t * 0.72;
+                reelL.rotation.z = t * 0.9;
+                reelR.rotation.z = t * 0.9;
+            };
+        })();
+
+        // --- EXHIBIT 2: 1956 SYMBOLIC AI & LISP LOGIC TREE ---
+        (function buildExhibit2() {
+            const ex = createExhibitAnchor(2);
+            const g = ex.spinGroup;
+
+            const nodes = [];
+            const rootNode = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), MAT.brass);
+            rootNode.position.set(0, 1.35, 0);
+            g.add(rootNode);
+            nodes.push(rootNode);
+
+            [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3].forEach((a) => {
+                const mx = Math.cos(a) * 1.05;
+                const mz = Math.sin(a) * 1.05;
+                const mid = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), MAT.obsidian);
+                mid.position.set(mx, 0.2, mz);
+                g.add(mid);
+                nodes.push(mid);
+
+                const dir = new THREE.Vector3(mx, 0.2 - 1.35, mz);
+                const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, dir.length(), 10), MAT.darkBrass);
+                rod.position.set(mx * 0.5, (1.35 + 0.2) * 0.5, mz * 0.5);
+                rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+                g.add(rod);
+
+                [-0.38, 0.38].forEach((offset) => {
+                    const la = a + offset;
+                    const lx = Math.cos(la) * 1.7;
+                    const lz = Math.sin(la) * 1.7;
+                    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.18, 24, 24), MAT.porcelain);
+                    leaf.position.set(lx, -0.95, lz);
+                    g.add(leaf);
+                    nodes.push(leaf);
+
+                    const ldir = new THREE.Vector3(lx - mx, -0.95 - 0.2, lz - mz);
+                    const lrod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, ldir.length(), 8), MAT.brass);
+                    lrod.position.set((mx + lx) * 0.5, (0.2 - 0.95) * 0.5, (mz + lz) * 0.5);
+                    lrod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ldir.clone().normalize());
+                    g.add(lrod);
+                });
+            });
+
+            const baseRing = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.03, 16, 72), MAT.warmStone);
+            baseRing.rotation.x = Math.PI / 2;
+            baseRing.position.y = -1.92;
+            g.add(baseRing);
+            enableShadows(g);
+
+            ex.update = (t) => {
+                g.rotation.y = t * 0.25;
+                rootNode.rotation.y = t * 0.9;
+                nodes.forEach((n, idx) => {
+                    n.position.y += Math.sin(t * 1.6 + idx) * 0.0018;
+                });
+            };
+        })();
+
+        // --- EXHIBIT 3: UPGRADED INDUSTRIAL-DESIGN 3D SHAKEY THE ROBOT ---
+        (function buildExhibit3() {
+            const ex = createExhibitAnchor(3);
+            const g = ex.spinGroup;
+
+            // Stone navigation grid plinth
+            const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 2.05, 0.14, 48), MAT.warmStone);
+            plinth.position.y = -1.98;
+            g.add(plinth);
+
+            // Multi-tier wheeled base chassis + bumper guard
+            const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.28, 1.38), MAT.obsidian);
+            chassis.position.y = -1.56;
+            const deckPlate = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.1, 1.24), MAT.chrome);
+            deckPlate.position.y = -1.38;
+            const bumper = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.045, 12, 32, Math.PI), MAT.brass);
+            bumper.rotation.x = Math.PI / 2;
+            bumper.position.set(0, -1.56, 0.18);
+            g.add(chassis, deckPlate, bumper);
+
+            // 4 Recessed Wheels with chrome rims & brass hubcaps
+            const tireGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.16, 28);
+            tireGeo.rotateZ(Math.PI / 2);
+            const hubGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.19, 20);
+            hubGeo.rotateZ(Math.PI / 2);
+            [
+                [-0.78, -1.66, 0.44],
+                [0.78, -1.66, 0.44],
+                [-0.78, -1.66, -0.44],
+                [0.78, -1.66, -0.44]
+            ].forEach(([wx, wy, wz]) => {
+                const tire = new THREE.Mesh(tireGeo, MAT.obsidian);
+                tire.position.set(wx, wy, wz);
+                const hub = new THREE.Mesh(hubGeo, MAT.brass);
+                hub.position.set(wx, wy, wz);
+                g.add(tire, hub);
+            });
+
+            // Twin Brushed-Chrome Support Pillars + Central Obsidian Core
+            const pillarGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.38, 20);
+            const pL = new THREE.Mesh(pillarGeo, MAT.chrome);
+            pL.position.set(-0.42, -0.66, 0);
+            const pR = new THREE.Mesh(pillarGeo, MAT.chrome);
+            pR.position.set(0.42, -0.66, 0);
+
+            const torsoCore = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.22, 0.72), MAT.porcelain);
+            torsoCore.position.y = -0.68;
+            const chestBand = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.16, 0.76), MAT.brass);
+            chestBand.position.y = -0.42;
+            const statusStrip = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.75), MAT.cobalt);
+            statusStrip.position.y = -0.82;
+            g.add(pL, pR, torsoCore, chestBand, statusStrip);
+
+            // Dual Articulated Sensor Arms
+            const arms = [];
+            [-1, 1].forEach((side) => {
+                const armGroup = new THREE.Group();
+                armGroup.position.set(side * 0.56, -0.32, 0.05);
+                const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.11, 18, 18), MAT.brass);
+                const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.52, 14), MAT.chrome);
+                upper.position.set(side * 0.12, -0.24, 0.12);
+                upper.rotation.z = side * 0.35;
+                upper.rotation.x = -0.4;
+                const claw = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), MAT.obsidian);
+                claw.position.set(side * 0.22, -0.46, 0.26);
+                armGroup.add(shoulder, upper, claw);
+                g.add(armGroup);
+                arms.push({ group: armGroup, side });
+            });
+
+            // Articulated Neck + Stereoscopic Camera Turret + Mini Radar Dish
+            const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.32, 24), MAT.chrome);
+            neck.position.y = 0.08;
+            g.add(neck);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.y = 0.52;
+            const headHousing = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.5, 0.66), MAT.obsidian);
+            const visorBezel = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.28, 0.08), MAT.chrome);
+            visorBezel.position.set(0, 0.02, 0.32);
+
+            [-0.22, 0.22].forEach((exPos) => {
+                const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 24), MAT.brass);
+                ring.rotation.x = Math.PI / 2;
+                ring.position.set(exPos, 0.02, 0.35);
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 20), MAT.cobalt);
+                eye.position.set(exPos, 0.02, 0.38);
+                headGroup.add(ring, eye);
+            });
+
+            // Coiled Telemetry Antenna + Rotating Radar Dish
+            const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.58, 12), MAT.brass);
+            antenna.position.set(0.32, 0.5, -0.08);
+            const tip = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), MAT.cobalt);
+            tip.position.set(0.32, 0.8, -0.08);
+
+            const radarDish = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.45), MAT.chrome);
+            radarDish.position.set(-0.26, 0.4, -0.05);
+            radarDish.rotation.x = -0.7;
+
+            const scanCone = new THREE.Mesh(
+                new THREE.ConeGeometry(0.7, 1.55, 32, 1, true),
+                new THREE.MeshBasicMaterial({ color: '#1E4FD6', transparent: true, opacity: 0.11, side: THREE.DoubleSide })
+            );
+            scanCone.rotation.x = -Math.PI / 2;
+            scanCone.position.set(0, 0.02, 1.15);
+
+            headGroup.add(headHousing, visorBezel, antenna, tip, radarDish, scanCone);
+            g.add(headGroup);
+
+            // Architectural Target Cubes in Shakey's environment
+            const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), MAT.warmStone);
+            b1.position.set(-1.35, -1.66, 0.65);
+            b1.rotation.y = 0.38;
+            const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.68, 0.36), MAT.slate);
+            b2.position.set(1.38, -1.57, 0.45);
+            b2.rotation.y = -0.28;
+            g.add(b1, b2);
+
+            enableShadows(g);
+
+            ex.update = (t) => {
+                headGroup.rotation.y = Math.sin(t * 0.95) * 0.48;
+                radarDish.rotation.z = t * 1.4;
+                arms.forEach((a) => {
+                    a.group.rotation.x = Math.sin(t * 1.2 + a.side) * 0.12;
+                });
+                g.position.y = Math.sin(t * 1.5) * 0.025;
+            };
+        })();
+
+        // --- EXHIBIT 4: 1970-1980 FIRST AI WINTER (FROSTED GLACIAL CRYSTAL) ---
+        (function buildExhibit4() {
+            const ex = createExhibitAnchor(4);
+            const g = ex.spinGroup;
+
+            const chip = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.16), MAT.obsidian);
+            g.add(chip);
+            for (let i = -3; i <= 3; i++) {
+                const pinL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.06), MAT.chrome);
+                pinL.position.set(-0.56, i * 0.14, 0);
+                const pinR = pinL.clone();
+                pinR.position.x = 0.56;
+                g.add(pinL, pinR);
+            }
+
+            const iceMonolith = new THREE.Mesh(new THREE.OctahedronGeometry(1.55, 0), MAT.ice);
+            iceMonolith.scale.set(0.82, 1.25, 0.72);
+            g.add(iceMonolith);
+
+            const shards = [];
+            for (let i = 0; i < 8; i++) {
+                const a = (i / 8) * Math.PI * 2;
+                const shard = new THREE.Mesh(new THREE.TetrahedronGeometry(0.24, 0), MAT.ice);
+                shard.position.set(Math.cos(a) * 1.85, (i % 2 === 0 ? 0.55 : -0.55), Math.sin(a) * 1.85);
+                g.add(shard);
+                shards.push({ mesh: shard, a, y0: shard.position.y });
+            }
+
+            enableShadows(g);
+
+            ex.update = (t) => {
+                iceMonolith.rotation.y = t * 0.16;
+                chip.rotation.y = t * 0.16;
+                shards.forEach((s, idx) => {
+                    const na = s.a + t * 0.18;
+                    s.mesh.position.set(Math.cos(na) * 1.85, s.y0 + Math.sin(t + idx) * 0.12, Math.sin(na) * 1.85);
+                    s.mesh.rotation.x = t * 0.35 + idx;
+                });
+            };
+        })();
+
+        // --- EXHIBIT 5: 1980s MYCIN & EXPERT SYSTEMS (MEDICAL HELIX) ---
+        (function buildExhibit5() {
+            const ex = createExhibitAnchor(5);
+            const g = ex.spinGroup;
+
+            const helixGroup = new THREE.Group();
+            const count = 16;
+            for (let i = 0; i < count; i++) {
+                const y = (i - count / 2) * 0.21;
+                const a = i * 0.45;
+                const r = 0.78;
+                const x1 = Math.cos(a) * r;
+                const z1 = Math.sin(a) * r;
+
+                const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 20), MAT.sage);
+                s1.position.set(x1, y, z1);
+                const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 20), MAT.porcelain);
+                s2.position.set(-x1, y, -z1);
+
+                const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, r * 2, 10), MAT.brass);
+                rung.position.set(0, y, 0);
+                rung.rotation.z = Math.PI / 2;
+                rung.rotation.y = -a;
+
+                helixGroup.add(s1, s2, rung);
+            }
+
+            const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.032, 16, 72), MAT.sage);
+            ringA.rotation.x = Math.PI * 0.42;
+            const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.024, 16, 72), MAT.brass);
+            ringB.rotation.y = Math.PI * 0.35;
+
+            g.add(helixGroup, ringA, ringB);
+            enableShadows(g);
+
+            ex.update = (t) => {
+                helixGroup.rotation.y = t * 0.45;
+                ringA.rotation.z = t * 0.3;
+                ringB.rotation.x = -t * 0.25;
+            };
+        })();
+
+        // --- EXHIBIT 6: 1987 SECOND AI WINTER — ARCHITECTURAL 3D DESCENDING STAIRCASE ---
+        (function buildExhibit6() {
+            const ex = createExhibitAnchor(6);
+            const g = ex.spinGroup;
+
+            const stepsCount = 7;
+            const stepCurvePts = [];
+            const steps = [];
+
+            for (let i = 0; i < stepsCount; i++) {
+                const u = i / (stepsCount - 1); // 0 top-left -> 1 bottom-right
+                const sx = -1.55 + u * 3.0;
+                const sy = 1.42 - u * 2.22;
+                const sz = -0.35 + Math.sin(u * Math.PI) * 0.22;
+
+                const stepGroup = new THREE.Group();
+                stepGroup.position.set(sx, sy, sz);
+
+                const stepMat = i === stepsCount - 1 ? MAT.terracotta : (i % 2 === 0 ? MAT.slate : MAT.porcelain);
+                const tread = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.16, 1.38), stepMat);
+                const nosing = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.045, 0.08), MAT.brass);
+                nosing.position.set(0, 0.075, 0.68);
+
+                stepGroup.add(tread, nosing);
+
+                // Final bottom step tilted/fractured with detached stone chips
+                if (i === stepsCount - 1) {
+                    stepGroup.rotation.z = -0.22;
+                    stepGroup.rotation.x = 0.08;
+                }
+
+                g.add(stepGroup);
+                steps.push({ group: stepGroup, baseY: sy });
+                stepCurvePts.push(new THREE.Vector3(sx, sy + 0.36, sz));
+            }
+
+            // Diagonal obsidian stringer spine supporting the descending stairs
+            const startSpine = new THREE.Vector3(-1.55, 1.0, -0.35);
+            const endSpine = new THREE.Vector3(1.55, -1.55, -0.35);
+            const spineVec = new THREE.Vector3().subVectors(endSpine, startSpine);
+            const spine = new THREE.Mesh(new THREE.BoxGeometry(0.24, spineVec.length(), 0.34), MAT.obsidian);
+            spine.position.copy(startSpine).addScaledVector(spineVec, 0.5);
+            spine.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), spineVec.clone().normalize());
+            g.add(spine);
+
+            // Smooth descending burnt-terracotta trend curve hovering above steps
+            const descentCurve = new THREE.CatmullRomCurve3(stepCurvePts);
+            const trendTube = new THREE.Mesh(new THREE.TubeGeometry(descentCurve, 64, 0.036, 12, false), MAT.terracotta);
+            g.add(trendTube);
+
+            // Gleaming obsidian & brass sphere cascading down the descending steps
+            const roller = new THREE.Group();
+            const ball = new THREE.Mesh(new THREE.SphereGeometry(0.22, 28, 28), MAT.obsidian);
+            const ballBand = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.025, 12, 32), MAT.brass);
+            roller.add(ball, ballBand);
+            g.add(roller);
+
+            // Two small fractured stone chips below the bottom step
+            const chip1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.1, 0.22), MAT.warmStone);
+            chip1.position.set(1.78, -1.86, 0.45);
+            chip1.rotation.set(0.3, 0.5, -0.25);
+            const chip2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.16), MAT.terracotta);
+            chip2.position.set(1.38, -1.9, 0.72);
+            chip2.rotation.set(-0.2, 0.8, 0.3);
+            g.add(chip1, chip2);
+
+            enableShadows(g);
+
+            ex.update = (t) => {
+                g.rotation.y = Math.sin(t * 0.3) * 0.14 - 0.18;
+                const cycle = (t * 0.26) % 1;
+                const pt = descentCurve.getPointAt(cycle);
+                roller.position.copy(pt);
+                roller.position.y += Math.abs(Math.sin(cycle * Math.PI * (stepsCount - 1))) * 0.16;
+                roller.rotation.z = -cycle * Math.PI * 6;
+                roller.rotation.y = t * 0.7;
+            };
+        })();
+
+        // --- EXHIBIT 7: 1990-2009 DEEP BLUE CHESS KING + KNIGHT + GAUSSIAN WAVE ---
+        (function buildExhibit7() {
+            const ex = createExhibitAnchor(7);
+            const g = ex.spinGroup;
+
+            const profile = [
+                new THREE.Vector2(0.0, 0.0),
+                new THREE.Vector2(0.52, 0.0),
+                new THREE.Vector2(0.5, 0.13),
+                new THREE.Vector2(0.38, 0.22),
+                new THREE.Vector2(0.22, 0.6),
+                new THREE.Vector2(0.18, 1.08),
+                new THREE.Vector2(0.3, 1.24),
+                new THREE.Vector2(0.24, 1.44),
+                new THREE.Vector2(0.34, 1.54),
+                new THREE.Vector2(0.0, 1.6)
+            ];
+            const kingGroup = new THREE.Group();
+            const kingBody = new THREE.Mesh(new THREE.LatheGeometry(profile, 40), MAT.chrome);
+            kingBody.position.y = -0.35;
+            const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.32, 0.08), MAT.brass);
+            crossV.position.y = 1.42;
+            const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.08), MAT.brass);
+            crossH.position.y = 1.46;
+            kingGroup.add(kingBody, crossV, crossH);
+            kingGroup.position.set(-0.48, 0.24, 0.1);
+            g.add(kingGroup);
+
+            // Beveled ExtrudeGeometry Obsidian Chess Knight
+            const kShape = new THREE.Shape();
+            kShape.moveTo(-0.36, 0);
+            kShape.lineTo(0.38, 0);
+            kShape.lineTo(0.34, 0.18);
+            kShape.lineTo(0.22, 0.45);
+            kShape.lineTo(0.32, 0.86);
+            kShape.lineTo(0.18, 1.22);
+            kShape.lineTo(0.06, 1.42);
+            kShape.lineTo(-0.14, 1.32);
+            kShape.lineTo(-0.38, 1.02);
+            kShape.lineTo(-0.28, 0.84);
+            kShape.lineTo(-0.04, 0.86);
+            kShape.lineTo(-0.18, 0.46);
+            kShape.lineTo(-0.32, 0.18);
+            kShape.closePath();
+
+            const knight = new THREE.Mesh(
+                new THREE.ExtrudeGeometry(kShape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3 }),
+                MAT.obsidian
+            );
+            knight.position.set(0.75, -0.08, -0.2);
+            knight.rotation.y = -0.35;
+            g.add(knight);
+
+            // Live 36x36 Gaussian probability wave mesh
+            const waveGeo = new THREE.PlaneGeometry(3.8, 3.8, 34, 34);
+            waveGeo.rotateX(-Math.PI / 2);
+            const baseWavePos = waveGeo.attributes.position.array.slice();
+            const waveMat = new THREE.MeshStandardMaterial({
+                color: '#1E4FD6',
+                wireframe: true,
+                transparent: true,
+                opacity: 0.48
+            });
+            const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+            waveMesh.position.y = -1.25;
+            g.add(waveMesh);
+
+            enableShadows(g);
+
+            ex.update = (t) => {
+                kingGroup.rotation.y = t * 0.42;
+                kingGroup.position.y = 0.24 + Math.sin(t * 1.4) * 0.07;
+                knight.position.y = -0.06 + Math.cos(t * 1.4) * 0.07;
+                const pos = waveGeo.attributes.position.array;
+                for (let i = 0; i < pos.length; i += 3) {
+                    const x = baseWavePos[i];
+                    const z = baseWavePos[i + 2];
+                    const r = Math.sqrt(x * x + z * z);
+                    pos[i + 1] = Math.exp(-r * 0.55) * 0.55 * Math.cos(r * 2.5 - t * 2.2);
+                }
+                waveGeo.attributes.position.needsUpdate = true;
+            };
+        })();
+
+        // --- EXHIBIT 8: 2018-2022 GPT NEURAL SPHERE + 3D EXTRUDING ADOPTION BARS ---
+        (function buildExhibit8() {
+            const ex = createExhibitAnchor(8);
+            const g = ex.spinGroup;
+
+            const orbGroup = new THREE.Group();
+            orbGroup.position.y = 0.72;
+            const coreSphere = new THREE.Mesh(new THREE.IcosahedronGeometry(0.88, 2), new THREE.MeshStandardMaterial({
+                color: '#4338CA',
+                wireframe: true,
+                transparent: true,
+                opacity: 0.35
+            }));
+            orbGroup.add(coreSphere);
+
+            const nCount = 72;
+            const nodeGeo = new THREE.SphereGeometry(0.055, 12, 12);
+            for (let i = 0; i < nCount; i++) {
+                const phi = Math.acos(1 - (2 * (i + 0.5)) / nCount);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const r = 1.05;
+                const node = new THREE.Mesh(nodeGeo, i % 4 === 0 ? MAT.brass : MAT.indigo);
+                node.position.set(
+                    r * Math.sin(phi) * Math.cos(theta),
+                    r * Math.sin(phi) * Math.sin(theta),
+                    r * Math.cos(phi)
+                );
+                orbGroup.add(node);
+            }
+            g.add(orbGroup);
+
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.16, 1.3), MAT.warmStone);
+            plinth.position.y = -1.85;
+            g.add(plinth);
+
+            const barSpecs = [
+                { x: -0.9, targetH: 0.28, mat: MAT.indigo },
+                { x: 0.0, targetH: 0.65, mat: MAT.chrome },
+                { x: 0.9, targetH: 1.38, mat: MAT.obsidian }
+            ];
+
+            const bars = barSpecs.map((spec) => {
+                const b = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.0, 0.46), spec.mat);
+                b.position.set(spec.x, -1.77, 0);
+                g.add(b);
+                return { mesh: b, targetH: spec.targetH };
+            });
+
+            enableShadows(g);
+
+            ex.update = (t, proximity) => {
+                orbGroup.rotation.y = t * 0.36;
+                orbGroup.rotation.x = Math.sin(t * 0.4) * 0.22;
+                const extrude = Math.max(0.25, Math.min(1.0, 1.15 - proximity * 0.55));
+                bars.forEach((b) => {
+                    const h = b.targetH * extrude;
+                    b.mesh.scale.y = h;
+                    b.mesh.position.y = -1.77 + h * 0.5;
+                });
+            };
+        })();
+
+        // --- EXHIBIT 9: 2023-2024 GEMINI PRISM + 3D AUDIO WAVEFORM + REASONING ---
+        (function buildExhibit9() {
+            const ex = createExhibitAnchor(9);
+            const g = ex.spinGroup;
+
+            const prism = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 1.9, 3), MAT.glass);
+            prism.rotation.y = Math.PI * 0.15;
+            g.add(prism);
+
+            const innerBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.75, 24), MAT.violet);
+            g.add(innerBeam);
+
+            const eqBars = [];
+            for (let i = 0; i < 16; i++) {
+                const a = (i / 16) * Math.PI * 2;
+                const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.65, 12), i % 2 === 0 ? MAT.violet : MAT.brass);
+                bar.position.set(Math.cos(a) * 1.65, -0.5, Math.sin(a) * 1.65);
+                g.add(bar);
+                eqBars.push({ mesh: bar, phase: i * 0.45 });
+            }
+
+            const frame = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.78, 0.04), MAT.glass);
+            frame.position.set(-1.35, 1.05, 0.55);
+            frame.rotation.y = 0.45;
+            const reasonCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), MAT.brass);
+            reasonCrystal.position.set(1.35, 1.15, -0.4);
+            g.add(frame, reasonCrystal);
+
+            enableShadows(g);
+
+            ex.update = (t) => {
+                prism.rotation.y = t * 0.28;
+                innerBeam.rotation.y = -t * 0.4;
+                reasonCrystal.rotation.y = t * 0.8;
+                reasonCrystal.rotation.x = t * 0.4;
+                eqBars.forEach((b) => {
+                    const s = 0.45 + 0.85 * Math.abs(Math.sin(t * 2.4 + b.phase));
+                    b.mesh.scale.y = s;
+                    b.mesh.position.y = -0.75 + s * 0.32;
+                });
+            };
+        })();
+
+        // --- EXHIBIT 10: UPGRADED 2025-2026 AUTONOMOUS MICRO-ROBOTIC AGENT DRONES & SCIENCE ---
+        (function buildExhibit10() {
+            const ex = createExhibitAnchor(10);
+            const g = ex.spinGroup;
+
+            // Central Quantum Core + DNA Science Helix + Telescope Rings
+            const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), MAT.brass);
+            const glassShell = new THREE.Mesh(new THREE.SphereGeometry(0.76, 32, 32), MAT.glass);
+            const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.03, 16, 84), MAT.sage);
+            ring1.rotation.x = Math.PI * 0.38;
+            const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.96, 0.024, 16, 84), MAT.darkBrass);
+            ring2.rotation.y = Math.PI * 0.34;
+            ring2.rotation.x = -Math.PI * 0.2;
+            g.add(core, glassShell, ring1, ring2);
+
+            // 6 Sculpted Autonomous Micro-Robotic Agent Drones
+            const agents = [];
+            for (let i = 0; i < 6; i++) {
+                const drone = new THREE.Group();
+                const hull = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 16), MAT.porcelain);
+                hull.scale.set(1.25, 0.78, 1.0);
+                const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 20), MAT.obsidian);
+                visor.position.y = 0.01;
+                const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.018, 10, 28), i % 2 === 0 ? MAT.sage : MAT.brass);
+                coreRing.rotation.x = Math.PI / 2;
+                const finL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.2), MAT.chrome);
+                finL.position.set(-0.19, -0.02, 0);
+                const finR = finL.clone();
+                finR.position.x = 0.19;
+
+                drone.add(hull, visor, coreRing, finL, finR);
+                g.add(drone);
+                agents.push({ group: drone, radius: 1.48 + (i % 3) * 0.34, speed: 0.52 + i * 0.09, offset: i * 1.05, tilt: (i % 2 === 0 ? 0.52 : -0.44) });
+            }
+
+            enableShadows(g);
+
+            ex.update = (t) => {
+                core.rotation.y = t * 0.45;
+                ring1.rotation.z = t * 0.25;
+                ring2.rotation.z = -t * 0.2;
+                agents.forEach((a) => {
+                    const ang = t * a.speed + a.offset;
+                    a.group.position.set(
+                        Math.cos(ang) * a.radius,
+                        Math.sin(ang) * a.radius * a.tilt,
+                        Math.sin(ang) * a.radius
+                    );
+                    a.group.rotation.y = -ang + Math.PI / 2;
+                });
+            };
+        })();
+
+        /* =========================================================
+           6. CAMERA CURVE, SMOOTH 3D SCROLL & DRAG-TO-INSPECT
+           ========================================================= */
+        const camPoints = [];
+        const lookPoints = [];
+        for (let i = 0; i < CHAPTERS.length; i++) {
+            const z = -i * EXHIBIT_SPACING;
+            const sway = Math.sin(i * 0.85) * 0.45;
+            camPoints.push(new THREE.Vector3(-0.35 + sway, 0.72, z + 7.2));
+            lookPoints.push(new THREE.Vector3(0.95 + sway * 0.25, 0.05, z));
+        }
+        const camCurve = new THREE.CatmullRomCurve3(camPoints);
+        const lookCurve = new THREE.CatmullRomCurve3(lookPoints);
+
+        let targetProgress = captureIndex !== null ? captureIndex / (CHAPTERS.length - 1) : 0;
+        let smoothProgress = targetProgress;
+        let activeChapter = captureIndex !== null ? captureIndex : 0;
+
+        const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+        let isDragging = false;
+        let dragStart = { x: 0, y: 0 };
+        let dragRot = { x: 0, y: 0, tx: 0, ty: 0 };
+
+        canvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            dragStart.x = e.clientX;
+            dragStart.y = e.clientY;
+            sound.playClick(480);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) - 0.5;
+            mouse.y = (e.clientY / window.innerHeight) - 0.5;
+            if (isDragging) {
+                const dx = e.clientX - dragStart.x;
+                const dy = e.clientY - dragStart.y;
+                dragStart.x = e.clientX;
+                dragStart.y = e.clientY;
+                dragRot.ty += dx * 0.008;
+                dragRot.tx = Math.max(-0.55, Math.min(0.55, dragRot.tx + dy * 0.005));
+            }
+        }, { passive: true });
+
+        window.addEventListener('pointerup', () => {
+            isDragging = false;
+        });
+
+        /* =========================================================
+           7. EDITORIAL UI, PORTRAITS, PLATES & CONTROLS
+           ========================================================= */
+        const editorialColumn = document.getElementById('editorialColumn');
+        const bgWatermark = document.getElementById('bgWatermark');
+        const timelineRail = document.getElementById('timelineRail');
+        const slideCounter = document.getElementById('slideCounter');
+        const notesSheet = document.getElementById('notesSheet');
+        const notesHead = document.getElementById('notesHead');
+        const notesBody = document.getElementById('notesBody');
+
+        const exhibitPlate = document.getElementById('exhibitPlate');
+        const plateThumb = document.getElementById('plateThumb');
+        const plateLabel = document.getElementById('plateLabel');
+        const plateLightbox = document.getElementById('plateLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxDesc = document.getElementById('lightboxDesc');
+
+        let notesOpen = false;
+        let plateOpen = false;
+        let editMode = false;
+
+        const railBtns = CHAPTERS.map((ch, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rail-btn' + (i === 0 ? ' active' : '');
+            btn.setAttribute('aria-label', `Jump to ${ch.era}`);
+            btn.innerHTML = `<span>${ch.era}</span><span class="rail-tick"></span>`;
+            btn.addEventListener('click', () => scrollToChapter(i));
+            timelineRail.appendChild(btn);
+            return btn;
+        });
+
+        function renderChapter(idx, playAudio = false) {
+            const ch = CHAPTERS[idx];
+            document.documentElement.style.setProperty('--bg-cur', ch.bg);
+            document.documentElement.style.setProperty('--accent', ch.accent);
+            bgWatermark.textContent = ch.watermark;
+            slideCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${CHAPTERS.length}`;
+            railBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+
+            notesHead.textContent = `Speaker Notes — ${ch.era}`;
+            notesBody.textContent = ch.notes;
+
+            plateThumb.src = ch.plateImg;
+            plateLabel.textContent = ch.plateLabel;
+            lightboxImg.src = ch.plateImg;
+            lightboxTitle.textContent = ch.plateTitle;
+            lightboxDesc.textContent = ch.plateDesc;
+
+            if (playAudio) sound.playEraChime(ch.chime);
+
+            let html = `
+                <div class="chapter-kicker"><span class="chapter-rule"></span><span>${ch.kicker}</span></div>
+                <h1 class="chapter-title">${ch.title}</h1>
+                <p class="chapter-lead">${ch.lead}</p>
+            `;
+
+            if (ch.scientists && ch.scientists.length) {
+                html += `<div class="portrait-strip">` + ch.scientists.map((s) => `
+                    <div class="portrait-badge">
+                        <img src="${s.img}" alt="${s.name}">
+                        <div class="portrait-meta">
+                            <span class="portrait-name">${s.name}</span>
+                            <span class="portrait-role">${s.role}</span>
+                        </div>
+                    </div>
+                `).join('') + `</div>`;
+            }
+
+            if (ch.stat) {
+                html += `
+                    <div class="stat-callout">
+                        <span class="stat-big">${ch.stat.num}</span>
+                        <span class="stat-note">${ch.stat.label}</span>
+                    </div>
+                `;
+            }
+
+            if (ch.isCover) {
+                const rawName = localStorage.getItem('ai_ex_name');
+                const rawUni = localStorage.getItem('ai_ex_uni');
+                const nameVal = rawName && rawName !== '[Your Name]' ? rawName : 'Omar Abdelhalim Mohamed';
+                const uniVal = rawUni && rawUni !== '[University / Department]' ? rawUni : 'Nahda University in Beni Suef';
+                const yearVal = localStorage.getItem('ai_ex_year') || '2026';
+                html += `
+                    <div class="cover-byline">
+                        <span class="editable-field" data-k="ai_ex_name" contenteditable="${editMode}">${nameVal}</span>
+                        <span>·</span>
+                        <span class="editable-field" data-k="ai_ex_uni" contenteditable="${editMode}">${uniVal}</span>
+                        <span>·</span>
+                        <span class="editable-field" data-k="ai_ex_year" contenteditable="${editMode}">${yearVal}</span>
+                    </div>
+                    <button class="scroll-cue" id="startJourneyBtn" type="button">
+                        <span class="scroll-cue-line"></span>
+                        <span>Scroll to Begin (1950) →</span>
+                    </button>
+                `;
+            } else if (ch.facts) {
+                html += `<ul class="facts-list">` + ch.facts.map((f) => `
+                    <li class="fact-item">
+                        <span class="fact-tag">${f.tag}</span>
+                        <span class="fact-copy">${f.text}</span>
+                    </li>
+                `).join('') + `</ul>`;
+            } else if (ch.grid) {
+                html += `<div class="facts-grid">` + ch.grid.map((g) => `
+                    <div class="fact-cell">
+                        <div class="fact-cell-title"><span>${g.tag}</span>${g.title}</div>
+                        <div class="fact-cell-desc">${g.desc}</div>
+                    </div>
+                `).join('') + `</div>`;
+            }
+
+            editorialColumn.classList.add('is-transitioning');
+            setTimeout(() => {
+                editorialColumn.innerHTML = html;
+                editorialColumn.classList.remove('is-transitioning');
+                const startBtn = document.getElementById('startJourneyBtn');
+                if (startBtn) startBtn.addEventListener('click', () => scrollToChapter(1));
+                editorialColumn.querySelectorAll('.editable-field').forEach((el) => {
+                    el.addEventListener('input', () => {
+                        localStorage.setItem(el.dataset.k, el.textContent.trim() || el.textContent);
+                    });
+                });
+            }, 125);
+        }
+
+        function scrollToChapter(idx) {
+            sound.playClick(640);
+            const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const y = (clamped / (CHAPTERS.length - 1)) * maxScroll;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+
+        let settleTimer = null;
+        function updateScrollTarget() {
+            if (captureIndex !== null) return;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            targetProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(() => {
+                const nearest = Math.round(targetProgress * (CHAPTERS.length - 1));
+                const idealY = (nearest / (CHAPTERS.length - 1)) * maxScroll;
+                if (Math.abs(window.scrollY - idealY) > 12) {
+                    window.scrollTo({ top: idealY, behavior: 'smooth' });
+                }
+            }, 260);
+        }
+
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+
+        function togglePlate(force) {
+            plateOpen = typeof force === 'boolean' ? force : !plateOpen;
+            plateLightbox.classList.toggle('open', plateOpen);
+            document.getElementById('plateBtn').classList.toggle('is-active', plateOpen);
+            sound.playClick(plateOpen ? 760 : 520);
+        }
+
+        exhibitPlate.addEventListener('click', () => togglePlate(true));
+        document.getElementById('plateBtn').addEventListener('click', () => togglePlate());
+        document.getElementById('closeLightboxBtn').addEventListener('click', () => togglePlate(false));
+        plateLightbox.addEventListener('click', (e) => {
+            if (e.target === plateLightbox) togglePlate(false);
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => scrollToChapter(activeChapter - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => scrollToChapter(activeChapter + 1));
+
+        document.getElementById('soundBtn').addEventListener('click', () => {
+            const on = sound.toggle();
+            const btn = document.getElementById('soundBtn');
+            btn.textContent = on ? 'Sound: On' : 'Sound: Off';
+            btn.classList.toggle('is-active', !on);
+        });
+
+        document.getElementById('notesBtn').addEventListener('click', () => {
+            sound.playClick(580);
+            notesOpen = !notesOpen;
+            notesSheet.classList.toggle('open', notesOpen);
+            notesSheet.setAttribute('aria-hidden', String(!notesOpen));
+            document.getElementById('notesBtn').classList.toggle('is-active', notesOpen);
+        });
+
+        document.getElementById('editBtn').addEventListener('click', () => {
+            sound.playClick(580);
+            editMode = !editMode;
+            document.body.classList.toggle('edit-mode', editMode);
+            document.getElementById('editBtn').classList.toggle('is-active', editMode);
+            if (editMode && activeChapter !== 0) scrollToChapter(0);
+            else renderChapter(activeChapter, false);
+        });
+
+        document.getElementById('fsBtn').addEventListener('click', () => {
+            sound.playClick(680);
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+            else document.exitFullscreen?.().catch(() => {});
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.target && e.target.getAttribute('contenteditable') === 'true') {
+                if (e.key === 'Escape') document.getElementById('editBtn').click();
+                return;
+            }
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                scrollToChapter(activeChapter + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                scrollToChapter(activeChapter - 1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                scrollToChapter(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                scrollToChapter(CHAPTERS.length - 1);
+            } else if (e.key === 'n' || e.key === 'N') {
+                document.getElementById('notesBtn').click();
+            } else if (e.key === 'v' || e.key === 'V') {
+                togglePlate();
+            } else if (e.key === 's' || e.key === 'S') {
+                document.getElementById('soundBtn').click();
+            } else if (e.key === 'e' || e.key === 'E') {
+                document.getElementById('editBtn').click();
+            } else if (e.key === 'f' || e.key === 'F') {
+                document.getElementById('fsBtn').click();
+            } else if (e.key === 'Escape') {
+                if (plateOpen) togglePlate(false);
+                if (notesOpen) document.getElementById('notesBtn').click();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        renderChapter(activeChapter, false);
+
+        /* =========================================================
+           8. MAIN ANIMATION LOOP & CAPTURE MODE
+           ========================================================= */
+        const targetBgColor = new THREE.Color(CHAPTERS[activeChapter].bg);
+        const camPos = new THREE.Vector3();
+        const lookPos = new THREE.Vector3();
+
+        function renderFrame(nowMs) {
+            const t = nowMs * 0.001;
+            const prevSmooth = smoothProgress;
+
+            if (captureIndex === null) {
+                smoothProgress += (targetProgress - smoothProgress) * 0.085;
+                sound.playScrollAir(Math.abs(smoothProgress - prevSmooth));
+            } else {
+                smoothProgress = captureIndex / (CHAPTERS.length - 1);
+            }
+
+            const nearestIdx = Math.round(smoothProgress * (CHAPTERS.length - 1));
+            if (nearestIdx !== activeChapter && captureIndex === null) {
+                activeChapter = nearestIdx;
+                dragRot.tx = 0;
+                dragRot.ty = 0;
+                renderChapter(activeChapter, true);
+            }
+
+            targetBgColor.set(CHAPTERS[activeChapter].bg);
+            bgColor.lerp(targetBgColor, 0.06);
+            scene.fog.color.copy(bgColor);
+
+            mouse.sx += (mouse.x - mouse.sx) * 0.06;
+            mouse.sy += (mouse.y - mouse.sy) * 0.06;
+            dragRot.x += (dragRot.tx - dragRot.x) * 0.08;
+            dragRot.y += (dragRot.ty - dragRot.y) * 0.08;
+
+            const isMobile = window.innerWidth <= 900;
+
+            if (captureIndex !== null) {
+                const ex = exhibits[captureIndex];
+                camPos.set(ex.baseX, 0.72, ex.baseZ + 6.9);
+                lookPos.set(ex.baseX, -0.05, ex.baseZ);
+            } else {
+                camCurve.getPointAt(smoothProgress, camPos);
+                lookCurve.getPointAt(smoothProgress, lookPos);
+
+                if (isMobile) {
+                    camPos.x = exhibits[activeChapter].baseX;
+                    lookPos.x = exhibits[activeChapter].baseX;
+                    camPos.z += 2.75;
+                    lookPos.y -= 1.05;
+                } else {
+                    camPos.x += mouse.sx * 0.65;
+                    camPos.y += -mouse.sy * 0.42;
+                }
+            }
+
+            camera.position.copy(camPos);
+            camera.lookAt(lookPos);
+
+            const curEx = exhibits[activeChapter];
+            keyLight.position.set(curEx.baseX + 5.5, 7.5, curEx.baseZ + 6.5);
+            keyLight.target.position.set(curEx.baseX, -0.5, curEx.baseZ);
+            fillLight.position.set(curEx.baseX - 6.0, 3.0, curEx.baseZ + 4.0);
+
+            // Strict isolation: only render active exhibit (no neighboring ghost behind it)
+            const continuousIdx = smoothProgress * (CHAPTERS.length - 1);
+            exhibits.forEach((ex) => {
+                const dist = Math.abs(ex.idx - continuousIdx);
+                const inRange = captureIndex !== null ? ex.idx === captureIndex : dist < 0.72;
+                ex.root.visible = inRange;
+                if (inRange) {
+                    const fadeScale = captureIndex !== null ? 1 : Math.max(0.01, Math.min(1, (0.72 - dist) / 0.18));
+                    ex.root.scale.setScalar(fadeScale);
+                    ex.spinGroup.rotation.y = ex.idx === activeChapter ? dragRot.y : 0;
+                    ex.spinGroup.rotation.x = ex.idx === activeChapter ? dragRot.x : 0;
+                    if (ex.update) ex.update(captureIndex !== null ? 2.4 : t, dist);
+                }
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        function tick(now) {
+            renderFrame(now);
+            if (captureIndex !== null) document.body.dataset.captureReady = 'true';
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    })();
+    </script>
+</body>
+</html>
