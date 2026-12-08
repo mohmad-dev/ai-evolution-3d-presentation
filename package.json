@@ -1,0 +1,12 @@
+{
+  "name": "ai-evolution-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "11-Slide 3D & Motion-Graphics Presentation on the Evolution of AI (1950-2026)",
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^4.0.1",
+    "three": "^0.149.0"
+  }
+}
