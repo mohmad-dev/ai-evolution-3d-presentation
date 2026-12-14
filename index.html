@@ -1489,18 +1489,65 @@
             labelWall.position.set(0, 0.25, 0.08);
             g.add(wallGlass, wallFrameT, wallMid, labelWall);
 
-            // Front: Interrogator C Console (desk + CRT monitor + terminal)
+            // Front: Interrogator C — 3D Detective wearing a classic detective hat at the desk
             const cGroup = new THREE.Group();
-            cGroup.position.set(0, -1.52, 0.85);
-            const deskC = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.52, 0.62), MAT.porcelain);
-            const termC = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.44, 0.4), MAT.obsidian);
-            termC.position.set(0, 0.48, -0.04);
+            cGroup.position.set(0, -1.52, 0.88);
+            const deskC = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.44, 0.56), MAT.warmStone);
             const scrC = new THREE.Mesh(
-                new THREE.PlaneGeometry(0.42, 0.3),
-                new THREE.MeshBasicMaterial({ map: makeTextPlateTex('JUDGE C', 'HUMAN?', '#0B1324', '#0EA5E9', '#E0F2FE') })
+                new THREE.PlaneGeometry(0.72, 0.34),
+                new THREE.MeshBasicMaterial({ map: makeTextPlateTex('JUDGE C', 'DETECTIVE', '#0F172A', '#D49A3A', '#FFFFFF') })
             );
-            scrC.position.set(0, 0.48, 0.165);
-            cGroup.add(deskC, termC, scrC);
+            scrC.position.set(0, 0.02, 0.285);
+
+            // Detective Character seated/standing behind the desk facing Booths A & B
+            const detBody = new THREE.Group();
+            detBody.position.set(0, 0.22, 0.04);
+
+            // Classic Trench Coat Torso + Collar + Brass Tie/Lapel
+            const coatMat = MAT.slate;
+            const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.62, 24), coatMat);
+            coat.position.y = 0.31;
+            const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.08), MAT.brass);
+            lapel.position.set(0, 0.44, -0.2);
+
+            // Detective Head (looking back toward Booths A & B across the glass) + Magnifying Glass / Glasses
+            const detHeadGroup = new THREE.Group();
+            detHeadGroup.position.set(0, 0.78, 0);
+            const detHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), MAT.porcelain);
+            const glassL = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.012, 10, 20), MAT.brass);
+            glassL.position.set(-0.075, 0.02, -0.205);
+            const glassR = glassL.clone();
+            glassR.position.x = 0.075;
+
+            // Classic Detective Fedora / Trilby Hat (wide curved brim + sculpted crown + gold band)
+            const hatGroup = new THREE.Group();
+            hatGroup.position.set(0, 0.16, 0);
+            hatGroup.rotation.x = 0.08;
+            const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.035, 32), MAT.obsidian);
+            const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.22, 28), MAT.obsidian);
+            hatCrown.position.y = 0.12;
+            const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.215, 0.055, 28), MAT.brass);
+            hatBand.position.y = 0.045;
+            hatGroup.add(hatBrim, hatCrown, hatBand);
+
+            detHeadGroup.add(detHead, glassL, glassR, hatGroup);
+
+            // Arms resting forward toward the console/glass + small brass magnifying glass in right hand
+            const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.42, 14), coatMat);
+            armL.position.set(-0.28, 0.34, -0.14);
+            armL.rotation.x = 1.05;
+            armL.rotation.z = -0.2;
+            const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.42, 14), coatMat);
+            armR.position.set(0.28, 0.38, -0.16);
+            armR.rotation.x = 1.15;
+            armR.rotation.z = 0.2;
+            const magRim = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 12, 24), MAT.brass);
+            magRim.position.set(0.34, 0.48, -0.4);
+            const magGlass = new THREE.Mesh(new THREE.CircleGeometry(0.095, 20), MAT.glass);
+            magGlass.position.copy(magRim.position);
+
+            detBody.add(coat, lapel, detHeadGroup, armL, armR, magRim, magGlass);
+            cGroup.add(deskC, scrC, detBody);
             g.add(cGroup);
 
             // Back-Left Booth A: 1950s Machine Mainframe (Cobalt & Obsidian + Blinking LEDs)
@@ -1551,6 +1598,7 @@
             enableShadows(g);
 
             ex.update = (t) => {
+                detHeadGroup.rotation.y = Math.sin(t * 1.1) * 0.42;
                 const u1 = (Math.sin(t * 1.9) + 1) * 0.5;
                 pktA.position.lerpVectors(new THREE.Vector3(-0.25, -0.65, 0.65), new THREE.Vector3(-1.02, -0.65, -0.45), u1);
                 const u2 = (Math.cos(t * 1.9) + 1) * 0.5;
