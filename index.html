@@ -16,12 +16,12 @@
            Warm Alabaster & Machined Brass — Zero AI Clichés
            ========================================================= */
         :root {
-            --bg-cur: #F3F1EC;
-            --ink-primary: #15171C;
-            --ink-secondary: #4C5362;
-            --ink-muted: #7B8291;
-            --hairline: rgba(21, 23, 28, 0.13);
-            --accent: #9A6B2F;
+            --bg-cur: #FFFFFF;
+            --ink-primary: #050914;
+            --ink-secondary: #111827;
+            --ink-muted: #1E293B;
+            --hairline: rgba(5, 9, 20, 0.22);
+            --accent: #B45309;
 
             --font-display: 'Instrument Serif', 'Georgia', serif;
             --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
@@ -50,9 +50,9 @@
             transition: background-color 0.75s var(--ease-editorial);
         }
 
-        /* Native continuous scroll driver (11 chapters = 1100vh) */
+        /* Native continuous scroll driver (12 chapters = 1200vh) */
         #scroll-spacer {
-            height: 1100vh;
+            height: 1200vh;
             width: 100%;
             position: relative;
             z-index: 0;
@@ -95,7 +95,7 @@
             line-height: 0.88;
             letter-spacing: -0.04em;
             color: var(--ink-primary);
-            opacity: 0.048;
+            opacity: 0.065;
             transition: opacity 0.45s ease;
             user-select: none;
         }
@@ -133,7 +133,7 @@
             align-items: center;
             gap: 0.65rem;
             font-size: clamp(0.68rem, 0.82vw, 0.78rem);
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--accent);
@@ -142,17 +142,17 @@
         .chapter-rule {
             display: inline-block;
             width: 24px;
-            height: 1px;
+            height: 2px;
             background: var(--accent);
         }
 
         .chapter-title {
             font-family: var(--font-display);
-            font-weight: 400;
+            font-weight: 600;
             font-size: clamp(2.15rem, 4.1vw, 3.65rem);
-            line-height: 1.01;
+            line-height: 1.02;
             letter-spacing: -0.02em;
-            color: var(--ink-primary);
+            color: #050914;
         }
 
         .chapter-title em {
@@ -162,8 +162,9 @@
 
         .chapter-lead {
             font-size: clamp(0.88rem, 1.1vw, 1rem);
+            font-weight: 500;
             line-height: 1.5;
-            color: var(--ink-secondary);
+            color: #111827;
             max-width: 38ch;
         }
 
@@ -208,13 +209,14 @@
 
         .portrait-name {
             font-size: 0.79rem;
-            font-weight: 600;
-            color: var(--ink-primary);
+            font-weight: 700;
+            color: #050914;
         }
 
         .portrait-role {
             font-size: 0.69rem;
-            color: var(--ink-muted);
+            font-weight: 600;
+            color: #334155;
         }
 
         /* Clean hairline key points */
@@ -235,7 +237,7 @@
 
         .fact-tag {
             font-size: 0.71rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--accent);
@@ -243,13 +245,14 @@
 
         .fact-copy {
             font-size: clamp(0.79rem, 0.98vw, 0.9rem);
+            font-weight: 500;
             line-height: 1.42;
-            color: var(--ink-secondary);
+            color: #111827;
         }
 
         .fact-copy strong {
-            color: var(--ink-primary);
-            font-weight: 600;
+            color: #050914;
+            font-weight: 700;
         }
 
         .facts-grid {
@@ -267,21 +270,65 @@
 
         .fact-cell-title {
             font-size: clamp(0.79rem, 0.98vw, 0.89rem);
-            font-weight: 600;
-            color: var(--ink-primary);
+            font-weight: 700;
+            color: #050914;
             margin-bottom: 0.14rem;
         }
 
         .fact-cell-title span {
             color: var(--accent);
-            font-weight: 600;
+            font-weight: 700;
             margin-right: 0.3rem;
         }
 
         .fact-cell-desc {
             font-size: clamp(0.74rem, 0.88vw, 0.82rem);
+            font-weight: 500;
             line-height: 1.36;
-            color: var(--ink-secondary);
+            color: #111827;
+        }
+
+        /* Projector-ready Faculty Appreciation Cards (Slide 12) */
+        .thanks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-top: 0.25rem;
+        }
+        .thanks-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding: 0.62rem 0.9rem;
+            border-radius: 10px;
+            background: #FFFFFF;
+            border: 1.5px solid rgba(5, 9, 20, 0.16);
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 8px 22px -12px rgba(5, 9, 20, 0.2);
+        }
+        .thanks-badge {
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.1rem;
+        }
+        .thanks-name {
+            font-family: var(--font-display);
+            font-size: clamp(1.22rem, 1.7vw, 1.48rem);
+            font-weight: 700;
+            color: #050914;
+            line-height: 1.1;
+        }
+        .thanks-ar {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1E293B;
+            direction: rtl;
+            white-space: nowrap;
         }
 
         /* Cover Metadata & Scroll Cue */
@@ -490,18 +537,18 @@
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            color: var(--ink-muted);
+            color: #334155;
             font-family: var(--font-sans);
             font-size: 0.7rem;
-            font-weight: 500;
+            font-weight: 600;
             letter-spacing: 0.06em;
             transition: color 0.25s ease;
         }
 
         .rail-btn:hover,
         .rail-btn.active {
-            color: var(--ink-primary);
-            font-weight: 600;
+            color: #050914;
+            font-weight: 800;
         }
 
         .rail-tick {
@@ -527,8 +574,9 @@
             gap: 0.28rem;
             padding: 0.25rem 0.45rem;
             border-radius: 999px;
-            background: rgba(243, 241, 236, 0.82);
-            border: 1px solid var(--hairline);
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(5, 9, 20, 0.2);
+            box-shadow: 0 10px 28px -12px rgba(5, 9, 20, 0.18);
             backdrop-filter: blur(12px);
         }
 
@@ -723,7 +771,7 @@
 
     <!-- BOTTOM-RIGHT 3D EXPERIMENT PLATE (CLICK OR PRESS V FOR FULL LIGHTBOX) -->
     <button class="exhibit-plate" id="exhibitPlate" type="button" title="Inspect 3D Experiment Render (V)">
-        <img id="plateThumb" src="./assets/slide-00-cover.png" alt="3D Experiment Render">
+        <img id="plateThumb" src="./assets/slide-00-cover-v2.jpg" alt="3D Experiment Render">
         <div class="exhibit-plate-cap">
             <span id="plateLabel">Plate 00 · 3D Core</span>
             <span>Zoom (V) ↗</span>
@@ -733,7 +781,7 @@
     <!-- MUSEUM LIGHTBOX MODAL -->
     <div class="plate-lightbox" id="plateLightbox" role="dialog" aria-modal="true" aria-label="3D Experiment Render">
         <div class="lightbox-frame">
-            <img id="lightboxImg" src="./assets/slide-00-cover.png" alt="3D Experiment Visualization">
+            <img id="lightboxImg" src="./assets/slide-00-cover-v2.jpg" alt="3D Experiment Visualization">
             <div class="lightbox-bar">
                 <div>
                     <div class="lightbox-title" id="lightboxTitle">Experiment Render</div>
@@ -750,16 +798,17 @@
     <!-- BOTTOM MINIMAL NAVIGATION -->
     <nav class="bottom-controls" aria-label="Presentation Controls">
         <button class="ctrl-btn" id="prevBtn" type="button" aria-label="Previous chapter">←</button>
-        <span class="ctrl-counter" id="slideCounter">01 / 11</span>
+        <span class="ctrl-counter" id="slideCounter">01 / 12</span>
         <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Next chapter">→</button>
         <button class="ctrl-btn" id="soundBtn" type="button" title="Toggle Sound Effects (S)">Sound: On</button>
+        <button class="ctrl-btn" id="robotBtn" type="button" title="Toggle 3D Companion Robot (R)">Robot: On</button>
         <button class="ctrl-btn" id="plateBtn" type="button" title="3D Experiment Plate (V)">Plate</button>
         <button class="ctrl-btn" id="notesBtn" type="button" title="Speaker Notes (N)">Notes</button>
         <button class="ctrl-btn" id="editBtn" type="button" title="Edit Cover Name (E)">Edit</button>
         <button class="ctrl-btn" id="fsBtn" type="button" title="Fullscreen (F)">⛶</button>
     </nav>
 
-    <div class="drag-hint" aria-hidden="true">Scroll to Explore • Drag 3D Exhibit to Rotate</div>
+    <div class="drag-hint" id="dragHint" aria-hidden="true">Scroll to Explore • Drag 3D Exhibit • Companion NOVA Active</div>
 
     <!-- SPEAKER NOTES SHEET -->
     <aside class="notes-sheet" id="notesSheet" aria-label="Speaker Notes" aria-hidden="true">
@@ -781,13 +830,13 @@
             {
                 era: 'Cover',
                 watermark: '76 YRS',
-                bg: '#F3F1EC',
-                accent: '#9A6B2F',
+                bg: '#FFFFFF',
+                accent: '#B45309',
                 chime: [293.66, 440.0],
                 kicker: '1950 — 2026 • Exhibition',
                 title: 'The Evolution of <em>Artificial Intelligence</em>',
                 lead: 'From Alan Turing’s foundational question to autonomous agents and scientific discovery.',
-                plateImg: './assets/slide-00-cover.png',
+                plateImg: './assets/slide-00-cover-v2.jpg',
                 plateLabel: 'Plate 00 · Neural Core',
                 plateTitle: 'Chronicle of Machine Intelligence (1950–2026)',
                 plateDesc: 'Translucent neural sculpture bridging mechanical logic and modern autonomous intelligence.',
@@ -797,8 +846,8 @@
             {
                 era: '1950',
                 watermark: '1950',
-                bg: '#F3F1EC',
-                accent: '#9A6B2F',
+                bg: '#FFFDF7',
+                accent: '#B45309',
                 chime: [329.63, 493.88],
                 kicker: '01 • Foundational Question',
                 title: 'Can Machines <em>Think?</em>',
@@ -820,8 +869,8 @@
             {
                 era: '1956',
                 watermark: '1956',
-                bg: '#F2EFE9',
-                accent: '#A16207',
+                bg: '#FFFFFF',
+                accent: '#B45309',
                 chime: [349.23, 523.25],
                 kicker: '02 • Symbolic AI Era',
                 title: 'Birth of <em>Artificial Intelligence</em>',
@@ -843,8 +892,8 @@
             {
                 era: '1959',
                 watermark: '1966',
-                bg: '#F1F2F4',
-                accent: '#1E4FD6',
+                bg: '#F8FAFC',
+                accent: '#1D4ED8',
                 chime: [392.0, 587.33],
                 kicker: '03 • Early Breakthroughs',
                 title: 'Pioneers of <em>Learning &amp; Robotics</em>',
@@ -868,8 +917,8 @@
             {
                 era: '1970',
                 watermark: '1973',
-                bg: '#ECF1F5',
-                accent: '#2E6F8E',
+                bg: '#F4F9FC',
+                accent: '#0369A1',
                 chime: [261.63, 392.0],
                 kicker: '04 • First AI Winter',
                 title: 'The First <em>AI Winter</em>',
@@ -894,31 +943,31 @@
             {
                 era: '1980s',
                 watermark: '1980s',
-                bg: '#EEF3F0',
-                accent: '#1A6B4E',
+                bg: '#F3FAF7',
+                accent: '#047857',
                 chime: [329.63, 493.88],
                 kicker: '05 • The Comeback',
-                title: 'Revival &amp; <em>Expert Systems</em>',
-                lead: 'Narrow, high-value domain rules restored industrial confidence in artificial intelligence.',
+                title: 'AI Revival &amp; <em>Knowledge-Based AI</em>',
+                lead: 'Narrow, high-value clinical &amp; industrial rule engines restored confidence in artificial intelligence.',
                 plateImg: './assets/slide-05-expert.png',
                 plateLabel: 'Plate 05 · MYCIN Core',
-                plateTitle: 'Stanford MYCIN & Expert Systems (1980s)',
-                plateDesc: '3D bio-diagnostic sphere modeling rule-based clinical antibiotic inference.',
+                plateTitle: 'Stanford MYCIN & Knowledge-Based Systems (1980s)',
+                plateDesc: '3D clinical diagnostic chamber modeling rule-based medical antibiotic inference.',
                 scientists: [
-                    { img: './assets/scientists/feigenbaum.jpg', name: 'Edward Feigenbaum', role: 'Pioneer of Expert Systems • Stanford' }
+                    { img: './assets/scientists/feigenbaum.jpg', name: 'Edward Feigenbaum', role: 'Knowledge-Based AI Pioneer • Stanford' }
                 ],
                 facts: [
-                    { tag: 'Revival', text: '<strong>Return of AI</strong> via practical IF–THEN expert rule engines.' },
+                    { tag: 'Revival', text: '<strong>Return of AI</strong> via practical IF–THEN clinical and industrial rule engines.' },
                     { tag: 'Stanford', text: '<strong>MYCIN System</strong> diagnosed blood infections and prescribed antibiotics.' },
-                    { tag: 'Limit', text: '<strong>Key Bottleneck:</strong> hand-crafted rules could not learn or adapt.' }
+                    { tag: 'Limit', text: '<strong>Key Bottleneck:</strong> hand-crafted rules could not learn or adapt automatically.' }
                 ],
-                notes: "AI rebounded in the 1980s through Expert Systems—narrow IF–THEN rule engines tailored to high-value domains. Stanford's MYCIN proved computers could diagnose blood infections and recommend antibiotics accurately, though rigid hand-coded rules still could not learn or adapt outside narrow boundaries."
+                notes: "AI rebounded in the 1980s through Knowledge-Based AI—narrow IF–THEN rule engines tailored to high-value domains. Stanford's MYCIN proved computers could diagnose blood infections and recommend antibiotics accurately, though rigid hand-coded rules still could not learn or adapt outside narrow boundaries."
             },
             {
                 era: '1987',
                 watermark: '1987',
-                bg: '#EDF0F4',
-                accent: '#B84A39',
+                bg: '#F8FAFC',
+                accent: '#B91C1C',
                 chime: [246.94, 369.99],
                 kicker: '06 • Second AI Winter',
                 title: 'The Second <em>AI Winter</em>',
@@ -938,8 +987,8 @@
             {
                 era: '1990',
                 watermark: '1997',
-                bg: '#F1F3F8',
-                accent: '#1E4FD6',
+                bg: '#F5F8FF',
+                accent: '#1D4ED8',
                 chime: [392.0, 587.33],
                 kicker: '07 • Statistical AI',
                 title: 'Math, Data &amp; <em>Deep Blue</em>',
@@ -961,13 +1010,13 @@
             {
                 era: '2022',
                 watermark: '2022',
-                bg: '#F3F2F7',
-                accent: '#4338CA',
+                bg: '#F3FAF7',
+                accent: '#047857',
                 chime: [440.0, 659.25],
                 kicker: '08 • Generative AI',
                 title: 'The <em>GPT Revolution</em>',
                 lead: 'Scaled transformer models turned natural language into a universal computing interface.',
-                plateImg: './assets/slide-08-gpt.png',
+                plateImg: './assets/slide-08-gpt-v2.jpg',
                 plateLabel: 'Plate 08 · Neural Scale',
                 plateTitle: 'GPT Family & 100M User Breakthrough (2022)',
                 plateDesc: '3D neural hypersphere paired with physical extruding adoption pillars.',
@@ -985,16 +1034,16 @@
             {
                 era: '2023',
                 watermark: '2024',
-                bg: '#F4F2F6',
-                accent: '#7E22CE',
+                bg: '#FAF5FF',
+                accent: '#6D28D9',
                 chime: [493.88, 739.99],
                 kicker: '09 • Multimodal &amp; Reasoning',
-                title: 'Gemini &amp; <em>Beyond Text</em>',
+                title: '<em>Multimodal AI</em> &amp; Reasoning',
                 lead: 'Models unified sight, sound, video synthesis, and deliberate step-by-step reasoning.',
-                plateImg: './assets/slide-09-multimodal.png',
-                plateLabel: 'Plate 09 · Optical Prism',
+                plateImg: './assets/slide-09-multimodal-v2.jpg',
+                plateLabel: 'Plate 09 · Gemini 3D',
                 plateTitle: 'Gemini Native Multimodality & 2024 Capabilities',
-                plateDesc: '3D optical dispersion prism unifying audio waves, reasoning crystals, and video frames.',
+                plateDesc: '3D sculpted Gemini crystal star unifying audio waves, reasoning, and video synthesis.',
                 scientists: [
                     { img: './assets/scientists/hassabis.jpg', name: 'Demis Hassabis', role: 'Google DeepMind CEO • Nobel 2024' }
                 ],
@@ -1009,13 +1058,13 @@
             {
                 era: '2025–26',
                 watermark: '2026',
-                bg: '#F4F2EC',
-                accent: '#1A6B4E',
+                bg: '#F3FAF7',
+                accent: '#047857',
                 chime: [523.25, 783.99],
                 kicker: '10 • Agentic AI &amp; Science',
                 title: 'Autonomous <em>Agents &amp; Science</em>',
                 lead: 'AI evolved from answering prompts to planning tools, writing software, and accelerating discovery.',
-                plateImg: './assets/slide-10-agentic.png',
+                plateImg: './assets/slide-10-agentic-v2.jpg',
                 plateLabel: 'Plate 10 · Agentic Horizon',
                 plateTitle: 'Autonomous Agents & Stanford AI Index 2026',
                 plateDesc: '3D constellation of autonomous agents accelerating software engineering and science.',
@@ -1029,6 +1078,27 @@
                     { tag: 'Stanford 2026', title: 'Jagged Frontier', desc: 'PhD-level theory speed; autonomous lab work still matures.' }
                 ],
                 notes: "2025 marked a decisive shift from passive chatbots to autonomous agents—transforming workflows and launching AI-assisted software engineering. In 2026, agentic AI reached 88% enterprise adoption with +280% job-demand growth, while Stanford's 2026 AI Index recorded ~80,150 natural-science AI papers (+26% YoY)—highlighting both massive scientific acceleration and the 'jagged frontier' before full lab autonomy."
+            },
+            {
+                era: 'Thanks',
+                watermark: '2026',
+                bg: '#FFFFFF',
+                accent: '#B45309',
+                chime: [523.25, 659.25, 783.99],
+                kicker: '11 • Appreciation &amp; Closing',
+                title: 'Thank You for <em>Your Attention</em>',
+                lead: 'With deepest gratitude and appreciation to our esteemed professors and supervisors:',
+                plateImg: './assets/slide-10-agentic-v2.jpg',
+                plateLabel: 'Plate 11 · Thank You',
+                plateTitle: 'Thank You — Nahda University in Beni Suef (2026)',
+                plateDesc: 'Presented by Omar Abdelalim Mohamed — Nahda University in Beni Suef.',
+                isThanks: true,
+                honorees: [
+                    { badge: 'SUPERVISION', name: 'Dr. Abdelaziz', sub: 'د. عبد العزيز' },
+                    { badge: 'SUPERVISION', name: 'Dr. Mohamed Gamal', sub: 'د. محمد جمال' },
+                    { badge: 'SUPERVISION', name: 'Eng. Shahd Ahmed', sub: 'م. شهد أحمد' }
+                ],
+                notes: "Thank you all for your attention. Special thanks and appreciation to Dr. Abdelaziz, Dr. Mohamed Gamal, and Eng. Shahd Ahmed for their guidance and support. I am happy to take your questions."
             }
         ];
 
@@ -1130,7 +1200,7 @@
            ========================================================= */
         const urlParams = new URLSearchParams(window.location.search);
         const captureParam = urlParams.get('capture');
-        const captureIndex = captureParam !== null ? Math.max(0, Math.min(10, parseInt(captureParam, 10) || 0)) : null;
+        const captureIndex = captureParam !== null ? Math.max(0, Math.min(11, parseInt(captureParam, 10) || 0)) : null;
         if (captureIndex !== null) {
             document.body.classList.add('capture-mode');
             sound.enabled = false;
@@ -1151,28 +1221,29 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.08;
+        renderer.toneMappingExposure = 1.18;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         const scene = new THREE.Scene();
-        const bgColor = new THREE.Color('#F3F1EC');
+        const bgColor = new THREE.Color('#F5F3EE');
         scene.background = bgColor;
-        scene.fog = new THREE.FogExp2('#F3F1EC', 0.055);
+        scene.fog = new THREE.FogExp2('#F5F3EE', 0.048);
 
         const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
 
-        // Procedural Softbox Studio Environment
+        // Procedural High-Contrast Softbox Studio Environment
         (function buildStudioEnv() {
             const pmrem = new THREE.PMREMGenerator(renderer);
             const envScene = new THREE.Scene();
-            envScene.background = new THREE.Color('#E8E4DC');
+            envScene.background = new THREE.Color('#ECEAE4');
 
             const softboxMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
-            const softboxMat2 = new THREE.MeshBasicMaterial({ color: 0xfff3dd });
-            const darkWallMat = new THREE.MeshBasicMaterial({ color: 0x3b4252 });
+            const softboxMat2 = new THREE.MeshBasicMaterial({ color: 0xfff0d4 });
+            const accentBlueMat = new THREE.MeshBasicMaterial({ color: 0xbfdbfe });
+            const darkWallMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
 
-            const topBox = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), softboxMat1);
+            const topBox = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), softboxMat1);
             topBox.position.set(0, 8, 0);
             topBox.rotation.x = Math.PI / 2;
 
@@ -1180,65 +1251,123 @@
             sideWarm.position.set(8, 2, 4);
             sideWarm.lookAt(0, 0, 0);
 
+            const sideCool = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), accentBlueMat);
+            sideCool.position.set(-8, 3, 5);
+            sideCool.lookAt(0, 0, 0);
+
             const rimDark = new THREE.Mesh(new THREE.PlaneGeometry(16, 10), darkWallMat);
-            rimDark.position.set(-8, 1, -4);
+            rimDark.position.set(-7, -1, -6);
             rimDark.lookAt(0, 0, 0);
 
-            envScene.add(topBox, sideWarm, rimDark);
+            envScene.add(topBox, sideWarm, sideCool, rimDark);
             scene.environment = pmrem.fromScene(envScene, 0.04).texture;
             pmrem.dispose();
         })();
 
-        const hemiLight = new THREE.HemisphereLight('#FFFDF9', '#C7C1B6', 0.88);
+        const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#B8C0CC', 0.96);
         scene.add(hemiLight);
 
-        const keyLight = new THREE.DirectionalLight('#FFF7EA', 1.48);
+        const keyLight = new THREE.DirectionalLight('#FFFBF2', 1.62);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.mapSize.set(2048, 2048);
         keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 28;
-        keyLight.shadow.camera.left = -6;
-        keyLight.shadow.camera.right = 6;
-        keyLight.shadow.camera.top = 6;
-        keyLight.shadow.camera.bottom = -6;
-        keyLight.shadow.bias = -0.0005;
+        keyLight.shadow.camera.far = 30;
+        keyLight.shadow.camera.left = -6.5;
+        keyLight.shadow.camera.right = 6.5;
+        keyLight.shadow.camera.top = 6.5;
+        keyLight.shadow.camera.bottom = -6.5;
+        keyLight.shadow.bias = -0.0004;
         scene.add(keyLight);
         scene.add(keyLight.target);
 
-        const fillLight = new THREE.DirectionalLight('#DCE7F7', 0.56);
+        const fillLight = new THREE.DirectionalLight('#C7DDFC', 0.68);
         scene.add(fillLight);
 
         const MAT = {
-            brass: new THREE.MeshStandardMaterial({ color: '#B4833E', metalness: 0.88, roughness: 0.22 }),
-            darkBrass: new THREE.MeshStandardMaterial({ color: '#6E5023', metalness: 0.85, roughness: 0.34 }),
-            chrome: new THREE.MeshStandardMaterial({ color: '#E2E6EC', metalness: 0.94, roughness: 0.14 }),
-            slate: new THREE.MeshStandardMaterial({ color: '#47505E', metalness: 0.45, roughness: 0.38 }),
-            obsidian: new THREE.MeshStandardMaterial({ color: '#1F242D', metalness: 0.35, roughness: 0.4 }),
-            porcelain: new THREE.MeshStandardMaterial({ color: '#FBF9F5', metalness: 0.05, roughness: 0.26 }),
-            warmStone: new THREE.MeshStandardMaterial({ color: '#DDD7CB', metalness: 0.05, roughness: 0.62 }),
-            cobalt: new THREE.MeshStandardMaterial({ color: '#1E4FD6', metalness: 0.3, roughness: 0.26 }),
-            sage: new THREE.MeshStandardMaterial({ color: '#1A6B4E', metalness: 0.25, roughness: 0.3 }),
-            terracotta: new THREE.MeshStandardMaterial({ color: '#B84A39', metalness: 0.25, roughness: 0.34 }),
-            indigo: new THREE.MeshStandardMaterial({ color: '#4338CA', metalness: 0.35, roughness: 0.25 }),
-            violet: new THREE.MeshStandardMaterial({ color: '#7E22CE', metalness: 0.3, roughness: 0.25 }),
+            brass: new THREE.MeshStandardMaterial({ color: '#D49A3A', metalness: 0.9, roughness: 0.18 }),
+            darkBrass: new THREE.MeshStandardMaterial({ color: '#7D581F', metalness: 0.86, roughness: 0.3 }),
+            chrome: new THREE.MeshStandardMaterial({ color: '#EEF2F7', metalness: 0.95, roughness: 0.12 }),
+            slate: new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.48, roughness: 0.34 }),
+            obsidian: new THREE.MeshStandardMaterial({ color: '#111827', metalness: 0.42, roughness: 0.32 }),
+            porcelain: new THREE.MeshStandardMaterial({ color: '#FFFFFF', metalness: 0.06, roughness: 0.2 }),
+            warmStone: new THREE.MeshStandardMaterial({ color: '#DFD9CE', metalness: 0.05, roughness: 0.55 }),
+            cobalt: new THREE.MeshStandardMaterial({ color: '#1D4ED8', emissive: '#1E3A8A', emissiveIntensity: 0.18, metalness: 0.38, roughness: 0.2 }),
+            cyan: new THREE.MeshStandardMaterial({ color: '#0EA5E9', emissive: '#0284C7', emissiveIntensity: 0.28, metalness: 0.3, roughness: 0.18 }),
+            sage: new THREE.MeshStandardMaterial({ color: '#059669', emissive: '#065F46', emissiveIntensity: 0.2, metalness: 0.32, roughness: 0.22 }),
+            terracotta: new THREE.MeshStandardMaterial({ color: '#DC2626', emissive: '#7F1D1D', emissiveIntensity: 0.14, metalness: 0.28, roughness: 0.28 }),
+            indigo: new THREE.MeshStandardMaterial({ color: '#4338CA', emissive: '#312E81', emissiveIntensity: 0.2, metalness: 0.38, roughness: 0.2 }),
+            violet: new THREE.MeshStandardMaterial({ color: '#7C3AED', emissive: '#4C1D95', emissiveIntensity: 0.28, metalness: 0.36, roughness: 0.18 }),
             glass: new THREE.MeshPhysicalMaterial({
                 color: '#FFFFFF',
-                metalness: 0.05,
-                roughness: 0.08,
+                metalness: 0.06,
+                roughness: 0.06,
                 clearcoat: 1.0,
                 transparent: true,
-                opacity: 0.52
+                opacity: 0.56
             }),
             ice: new THREE.MeshPhysicalMaterial({
-                color: '#CFE6F5',
+                color: '#BAE6FD',
                 metalness: 0.08,
-                roughness: 0.14,
+                roughness: 0.1,
                 clearcoat: 1.0,
                 transparent: true,
-                opacity: 0.68
+                opacity: 0.72
             }),
-            shadowFloor: new THREE.ShadowMaterial({ opacity: 0.11 })
+            shadowFloor: new THREE.ShadowMaterial({ opacity: 0.13 })
         };
+
+        const texLoader = new THREE.TextureLoader();
+
+        function makeTextPlateTex(line1, line2, bgHex = '#FFFFFF', borderHex = '#D49A3A', textHex = '#0F172A') {
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 512;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = bgHex;
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.strokeStyle = borderHex;
+            ctx.lineWidth = 22;
+            ctx.strokeRect(18, 18, 476, 476);
+            ctx.strokeStyle = 'rgba(15,23,42,0.12)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(42, 42, 428, 428);
+
+            ctx.fillStyle = textHex;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const parts = line1.split(' ');
+            if (parts.length >= 2) {
+                ctx.font = 'bold 68px Georgia, serif';
+                ctx.fillText(parts[0], 256, 185);
+                ctx.fillText(parts.slice(1).join(' '), 256, 266);
+            } else {
+                ctx.font = 'bold 74px Georgia, serif';
+                ctx.fillText(line1, 256, 224);
+            }
+            if (line2) {
+                ctx.fillStyle = (bgHex === '#0F172A' || bgHex === '#0B1324') ? '#93C5FD' : '#0F172A';
+                ctx.font = 'bold 34px Segoe UI, sans-serif';
+                ctx.fillText(line2, 256, 368);
+            }
+            const t = new THREE.CanvasTexture(c);
+            t.encoding = THREE.sRGBEncoding;
+            t.anisotropy = 8;
+            t.needsUpdate = true;
+            return t;
+        }
+
+        function makeFramedArtEasel(imgPath, w = 2.15, h = 1.24, frameMat = MAT.brass) {
+            const group = new THREE.Group();
+            const tex = texLoader.load(imgPath);
+            tex.encoding = THREE.sRGBEncoding;
+            const art = new THREE.Mesh(
+                new THREE.PlaneGeometry(w, h),
+                new THREE.MeshBasicMaterial({ map: tex })
+            );
+            art.position.z = 0.045;
+            const backing = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.08), frameMat);
+            group.add(backing, art);
+            return group;
+        }
 
         function enableShadows(obj) {
             obj.traverse((child) => {
@@ -1279,168 +1408,215 @@
             return ex;
         }
 
-        // --- EXHIBIT 0: KINETIC BRASS CHRONOMETER / ASTROLABE ---
+        // --- EXHIBIT 0: FUTURISTIC AI EVOLUTION NEURAL SCULPTURE ---
         (function buildExhibit0() {
             const ex = createExhibitAnchor(0);
             const g = ex.spinGroup;
 
-            const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.055, 24, 96), MAT.brass);
-            const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.34, 0.045, 24, 96), MAT.obsidian);
-            const r3 = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.04, 24, 84), MAT.chrome);
-            const r4 = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.03, 20, 64), MAT.brass);
-            r2.rotation.x = Math.PI * 0.35;
-            r3.rotation.y = Math.PI * 0.4;
-            r4.rotation.x = -Math.PI * 0.3;
+            const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.72, 0.22, 48), MAT.obsidian);
+            ped1.position.y = -1.94;
+            const ped2 = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.32, 0.16, 48), MAT.brass);
+            ped2.position.y = -1.75;
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.34, 1.25, 32), MAT.chrome);
+            stem.position.y = -1.1;
 
-            const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 1), MAT.glass);
-            const innerCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), MAT.brass);
+            // Central sculpted porcelain & gold neural core
+            const neuralCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.68, 2), MAT.porcelain);
+            const innerGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), MAT.cobalt);
+            const coreCrown = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.04, 18, 64), MAT.brass);
+            coreCrown.rotation.x = Math.PI / 2;
 
-            for (let i = 0; i < 12; i++) {
-                const a = (i / 12) * Math.PI * 2;
-                const tick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.13, 12), MAT.darkBrass);
-                tick.position.set(Math.cos(a) * 1.8, Math.sin(a) * 1.8, 0);
-                tick.rotation.z = a + Math.PI / 2;
-                g.add(tick);
+            // Synaptic orbital glass & gold halo rings
+            const syn1 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.042, 20, 84), MAT.cobalt);
+            syn1.rotation.set(0.62, 0.28, 0);
+            const syn2 = new THREE.Mesh(new THREE.TorusGeometry(1.76, 0.032, 20, 84), MAT.brass);
+            syn2.rotation.set(-0.55, 0.72, 0.3);
+            const syn3 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.035, 18, 72), MAT.glass);
+            syn3.rotation.set(0.25, -0.82, 0.5);
+
+            // 18 orbiting golden logic prisms
+            const prisms = [];
+            for (let i = 0; i < 18; i++) {
+                const a = (i / 18) * Math.PI * 2;
+                const prism = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), i % 3 === 0 ? MAT.cobalt : MAT.brass);
+                const rad = 1.22 + (i % 3) * 0.28;
+                prism.position.set(Math.cos(a) * rad, Math.sin(a * 2) * 0.55, Math.sin(a) * rad);
+                g.add(prism);
+                prisms.push({ mesh: prism, a, rad, phase: i * 0.5 });
             }
 
-            const base = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.3, 0.16, 48), MAT.warmStone);
-            base.position.y = -1.96;
-            g.add(r1, r2, r3, r4, core, innerCore, base);
+            g.add(ped1, ped2, stem, neuralCore, innerGem, coreCrown, syn1, syn2, syn3);
             enableShadows(g);
 
             ex.update = (t) => {
-                r1.rotation.y = t * 0.32;
-                r2.rotation.x = Math.PI * 0.35 + t * 0.44;
-                r2.rotation.y = t * 0.2;
-                r3.rotation.y = Math.PI * 0.4 - t * 0.55;
-                r3.rotation.z = t * 0.25;
-                r4.rotation.x = -Math.PI * 0.3 + t * 0.68;
-                core.rotation.y = -t * 0.5;
-                innerCore.rotation.y = t * 0.9;
+                neuralCore.rotation.y = t * 0.35;
+                innerGem.rotation.y = -t * 0.7;
+                coreCrown.rotation.z = t * 0.45;
+                syn1.rotation.z = t * 0.42;
+                syn2.rotation.z = -t * 0.36;
+                syn3.rotation.x = t * 0.48;
+                prisms.forEach((p, idx) => {
+                    const ang = p.a + t * 0.32;
+                    p.mesh.position.set(Math.cos(ang) * p.rad, Math.sin(t * 1.4 + p.phase) * 0.65, Math.sin(ang) * p.rad);
+                    p.mesh.rotation.y = t + idx;
+                });
             };
         })();
 
-        // --- EXHIBIT 1: 1950 TURING ROTOR, REELS & READ BRIDGE ---
+        // --- EXHIBIT 1: 1950 ALAN TURING TEST (IMITATION GAME) 3D EXPERIMENT ---
         (function buildExhibit1() {
             const ex = createExhibitAnchor(1);
             const g = ex.spinGroup;
 
-            const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.58, 48), MAT.chrome);
-            drum.rotation.z = Math.PI / 2;
-            g.add(drum);
+            // Exhibition pedestal base
+            const base = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.18, 2.55), MAT.warmStone);
+            base.position.y = -1.96;
+            const trim = new THREE.Mesh(new THREE.BoxGeometry(3.86, 0.05, 2.6), MAT.brass);
+            trim.position.y = -1.85;
+            g.add(base, trim);
 
-            function makeGear(radius, teeth, mat) {
-                const gear = new THREE.Group();
-                const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.11, 36), mat);
-                gear.add(disc);
-                for (let i = 0; i < teeth; i++) {
-                    const a = (i / teeth) * Math.PI * 2;
-                    const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.15), mat);
-                    tooth.position.set(Math.cos(a) * (radius + 0.05), 0, Math.sin(a) * (radius + 0.05));
-                    tooth.rotation.y = -a;
-                    gear.add(tooth);
-                }
-                return gear;
+            // Central Frosted Glass & Brass Dividing Partition Wall (separates Interrogator C from A & B)
+            const wallGlass = new THREE.Mesh(new THREE.BoxGeometry(3.45, 2.25, 0.08), MAT.glass);
+            wallGlass.position.set(0, -0.68, 0);
+            const wallFrameT = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.09, 0.14), MAT.brass);
+            wallFrameT.position.set(0, 0.46, 0);
+            const wallMid = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.35, 0.14), MAT.obsidian);
+            wallMid.position.set(0, -0.68, 0);
+            const labelWall = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.85, 0.28),
+                new THREE.MeshBasicMaterial({ map: makeTextPlateTex('TURING', '1950 TEST', '#0F172A', '#D49A3A', '#FFFFFF') })
+            );
+            labelWall.position.set(0, 0.25, 0.08);
+            g.add(wallGlass, wallFrameT, wallMid, labelWall);
+
+            // Front: Interrogator C Console (desk + CRT monitor + terminal)
+            const cGroup = new THREE.Group();
+            cGroup.position.set(0, -1.52, 0.85);
+            const deskC = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.52, 0.62), MAT.porcelain);
+            const termC = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.44, 0.4), MAT.obsidian);
+            termC.position.set(0, 0.48, -0.04);
+            const scrC = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.42, 0.3),
+                new THREE.MeshBasicMaterial({ map: makeTextPlateTex('JUDGE C', 'HUMAN?', '#0B1324', '#0EA5E9', '#E0F2FE') })
+            );
+            scrC.position.set(0, 0.48, 0.165);
+            cGroup.add(deskC, termC, scrC);
+            g.add(cGroup);
+
+            // Back-Left Booth A: 1950s Machine Mainframe (Cobalt & Obsidian + Blinking LEDs)
+            const aGroup = new THREE.Group();
+            aGroup.position.set(-1.05, -1.18, -0.78);
+            const cabA = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.32, 0.65), MAT.obsidian);
+            const trimA = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.08, 0.68), MAT.cobalt);
+            trimA.position.y = 0.66;
+            const scrA = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.68, 0.45),
+                new THREE.MeshBasicMaterial({ map: makeTextPlateTex('BOOTH A', 'MACHINE', '#0F172A', '#3B82F6', '#FFFFFF') })
+            );
+            scrA.position.set(0, 0.22, 0.335);
+            const leds = [];
+            for (let i = 0; i < 6; i++) {
+                const led = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 12), i % 2 === 0 ? MAT.cyan : MAT.brass);
+                led.position.set(-0.28 + i * 0.11, -0.25, 0.34);
+                aGroup.add(led);
+                leds.push(led);
             }
+            aGroup.add(cabA, trimA, scrA);
+            g.add(aGroup);
 
-            const gearL = makeGear(0.98, 18, MAT.brass);
-            gearL.rotation.z = Math.PI / 2;
-            gearL.position.x = -0.44;
+            // Back-Right Booth B: Human Respondent Bust & Desk
+            const bGroup = new THREE.Group();
+            bGroup.position.set(1.05, -1.52, -0.78);
+            const deskB = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.56, 0.6), MAT.warmStone);
+            const bustTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 0.52, 24), MAT.brass);
+            bustTorso.position.y = 0.52;
+            const bustHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), MAT.porcelain);
+            bustHead.position.y = 0.94;
+            const scrB = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.68, 0.38),
+                new THREE.MeshBasicMaterial({ map: makeTextPlateTex('BOOTH B', 'HUMAN', '#FFFDF8', '#D49A3A', '#0F172A') })
+            );
+            scrB.position.set(0, 0.02, 0.31);
+            bGroup.add(deskB, bustTorso, bustHead, scrB);
+            g.add(bGroup);
 
-            const gearR = makeGear(0.62, 12, MAT.darkBrass);
-            gearR.rotation.z = Math.PI / 2;
-            gearR.position.set(0.55, -0.75, 0.72);
+            // Animated Dialogue Message Packets gliding back & forth across the glass barrier
+            const pktA = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), MAT.cyan);
+            const pktB = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), MAT.brass);
+            g.add(pktA, pktB);
 
-            // Dual spinning tape reels
-            const reelL = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.08, 16, 40), MAT.obsidian);
-            reelL.position.set(-1.15, 0.9, -0.35);
-            const reelR = reelL.clone();
-            reelR.position.set(1.15, 0.9, -0.35);
-
-            // Read/write bridge arch + vacuum filaments
-            const arch = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.05, 16, 48, Math.PI), MAT.chrome);
-            arch.position.set(0, 0.55, 0.35);
-
-            const pts = [];
-            for (let i = 0; i <= 40; i++) {
-                const u = (i / 40) * Math.PI * 2.2 - 1.1;
-                pts.push(new THREE.Vector3(Math.sin(u * 1.4) * 0.9, Math.sin(u) * 0.7 + 0.92, Math.cos(u) * 1.55));
-            }
-            const tape = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 72, 0.07, 12, false), MAT.porcelain);
-
-            const head = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.5, 0.44), MAT.obsidian);
-            head.position.set(0, 1.32, 0.82);
-            const lens = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 24), MAT.brass);
-            lens.position.set(0, 1.32, 1.04);
-
-            const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.18, 1.8), MAT.warmStone);
-            plinth.position.y = -1.96;
-
-            g.add(gearL, gearR, reelL, reelR, arch, tape, head, lens, plinth);
+            g.rotation.y = -0.35;
+            g.scale.setScalar(0.9);
+            g.position.x = 0.28;
             enableShadows(g);
 
             ex.update = (t) => {
-                drum.rotation.x = t * 0.45;
-                gearL.rotation.x = t * 0.45;
-                gearR.rotation.x = -t * 0.72;
-                reelL.rotation.z = t * 0.9;
-                reelR.rotation.z = t * 0.9;
+                const u1 = (Math.sin(t * 1.9) + 1) * 0.5;
+                pktA.position.lerpVectors(new THREE.Vector3(-0.25, -0.65, 0.65), new THREE.Vector3(-1.02, -0.65, -0.45), u1);
+                const u2 = (Math.cos(t * 1.9) + 1) * 0.5;
+                pktB.position.lerpVectors(new THREE.Vector3(0.25, -0.65, 0.65), new THREE.Vector3(1.02, -0.65, -0.45), u2);
+                leds.forEach((l, i) => {
+                    l.scale.setScalar(0.8 + 0.45 * Math.abs(Math.sin(t * 4 + i)));
+                });
             };
         })();
 
-        // --- EXHIBIT 2: 1956 SYMBOLIC AI & LISP LOGIC TREE ---
+        // --- EXHIBIT 2: 1956 DARTMOUTH CONFERENCE — 6 ENGRAVED SCIENTIST CUBES ---
         (function buildExhibit2() {
             const ex = createExhibitAnchor(2);
             const g = ex.spinGroup;
 
-            const nodes = [];
-            const rootNode = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), MAT.brass);
-            rootNode.position.set(0, 1.35, 0);
-            g.add(rootNode);
-            nodes.push(rootNode);
+            const apexMat = new THREE.MeshBasicMaterial({
+                map: makeTextPlateTex('DARTMOUTH', '1956 • LISP', '#0F172A', '#D49A3A', '#FFFFFF')
+            });
+            const rootCube = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.68), apexMat);
+            rootCube.position.set(0, 1.38, 0);
+            g.add(rootCube);
 
-            [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3].forEach((a) => {
-                const mx = Math.cos(a) * 1.05;
-                const mz = Math.sin(a) * 1.05;
-                const mid = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), MAT.obsidian);
-                mid.position.set(mx, 0.2, mz);
-                g.add(mid);
-                nodes.push(mid);
+            const founders = [
+                { name: 'Herbert Simon', role: 'Decision Theory', pos: [-1.18, 0.22, 0.68], bg: '#0F172A', br: '#F59E0B' },
+                { name: 'Allen Newell', role: 'Logic Theorist', pos: [0.0, 0.22, 1.15], bg: '#0F172A', br: '#3B82F6' },
+                { name: 'Claude Shannon', role: 'Info Theory', pos: [1.18, 0.22, 0.68], bg: '#0F172A', br: '#10B981' },
+                { name: 'Marvin Minsky', role: 'MIT AI Lab', pos: [-1.05, -0.88, -0.52], bg: '#0F172A', br: '#A855F7' },
+                { name: 'Nathaniel Rochester', role: 'IBM 701', pos: [0.0, -0.88, -0.96], bg: '#0F172A', br: '#F59E0B' },
+                { name: 'John McCarthy', role: 'Coined AI • LISP', pos: [1.05, -0.88, -0.52], bg: '#0F172A', br: '#38BDF8' }
+            ];
 
-                const dir = new THREE.Vector3(mx, 0.2 - 1.35, mz);
-                const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, dir.length(), 10), MAT.darkBrass);
-                rod.position.set(mx * 0.5, (1.35 + 0.2) * 0.5, mz * 0.5);
-                rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+            const founderCubes = founders.map((f) => {
+                const faceTex = makeTextPlateTex(f.name, f.role, f.bg, f.br, '#FFFFFF');
+                const faceMat = new THREE.MeshBasicMaterial({ map: faceTex });
+                const capMat = new THREE.MeshStandardMaterial({ color: f.br, metalness: 0.72, roughness: 0.25 });
+                const cube = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.62, 0.62, 0.62),
+                    [faceMat, faceMat, capMat, capMat, faceMat, faceMat]
+                );
+                cube.position.set(...f.pos);
+                g.add(cube);
+
+                // Brass structural connector from 1956 Dartmouth apex to each scientist cube
+                const start = new THREE.Vector3(0, 1.38, 0);
+                const end = new THREE.Vector3(...f.pos);
+                const dir = end.clone().sub(start);
+                const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, dir.length(), 10), MAT.brass);
+                rod.position.copy(start).addScaledVector(dir, 0.5);
+                rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
                 g.add(rod);
-
-                [-0.38, 0.38].forEach((offset) => {
-                    const la = a + offset;
-                    const lx = Math.cos(la) * 1.7;
-                    const lz = Math.sin(la) * 1.7;
-                    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.18, 24, 24), MAT.porcelain);
-                    leaf.position.set(lx, -0.95, lz);
-                    g.add(leaf);
-                    nodes.push(leaf);
-
-                    const ldir = new THREE.Vector3(lx - mx, -0.95 - 0.2, lz - mz);
-                    const lrod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, ldir.length(), 8), MAT.brass);
-                    lrod.position.set((mx + lx) * 0.5, (0.2 - 0.95) * 0.5, (mz + lz) * 0.5);
-                    lrod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ldir.clone().normalize());
-                    g.add(lrod);
-                });
+                return { mesh: cube, baseY: f.pos[1] };
             });
 
-            const baseRing = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.03, 16, 72), MAT.warmStone);
+            const baseRing = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.036, 16, 72), MAT.brass);
             baseRing.rotation.x = Math.PI / 2;
             baseRing.position.y = -1.92;
             g.add(baseRing);
+            g.scale.setScalar(0.92);
+            g.position.x = 0.24;
             enableShadows(g);
 
             ex.update = (t) => {
-                g.rotation.y = t * 0.25;
-                rootNode.rotation.y = t * 0.9;
-                nodes.forEach((n, idx) => {
-                    n.position.y += Math.sin(t * 1.6 + idx) * 0.0018;
+                g.rotation.y = Math.sin(t * 0.24) * 0.55;
+                rootCube.rotation.y = t * 0.45;
+                founderCubes.forEach((fc, idx) => {
+                    fc.mesh.position.y = fc.baseY + Math.sin(t * 1.6 + idx * 0.8) * 0.06;
                 });
             };
         })();
@@ -1576,30 +1752,44 @@
             };
         })();
 
-        // --- EXHIBIT 4: 1970-1980 FIRST AI WINTER (FROSTED GLACIAL CRYSTAL) ---
+        // --- EXHIBIT 4: 1970-1980 FIRST AI WINTER (FROZEN 1970s MAINFRAME & STALLED FUNDING) ---
         (function buildExhibit4() {
             const ex = createExhibitAnchor(4);
             const g = ex.spinGroup;
 
-            const chip = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.16), MAT.obsidian);
-            g.add(chip);
-            for (let i = -3; i <= 3; i++) {
-                const pinL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.06), MAT.chrome);
-                pinL.position.set(-0.56, i * 0.14, 0);
-                const pinR = pinL.clone();
-                pinR.position.x = 0.56;
-                g.add(pinL, pinR);
-            }
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.92, 0.16, 48), MAT.warmStone);
+            base.position.y = -1.94;
+            g.add(base);
 
-            const iceMonolith = new THREE.Mesh(new THREE.OctahedronGeometry(1.55, 0), MAT.ice);
-            iceMonolith.scale.set(0.82, 1.25, 0.72);
-            g.add(iceMonolith);
+            // Vintage 1970s Twin-Reel Mainframe Cabinet locked inside glacial ice
+            const mainframe = new THREE.Group();
+            mainframe.position.set(-0.22, -0.15, 0);
+            const cab = new THREE.Mesh(new THREE.BoxGeometry(1.38, 2.25, 0.85), MAT.obsidian);
+            const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.95, 0.08), MAT.chrome);
+            bezel.position.set(0, 0.45, 0.43);
+            const reelA = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 14, 32), MAT.cyan);
+            reelA.position.set(-0.3, 0.45, 0.49);
+            const reelB = reelA.clone();
+            reelB.position.x = 0.3;
+            const iceEncasement = new THREE.Mesh(new THREE.DodecahedronGeometry(1.52, 0), MAT.ice);
+            iceEncasement.scale.set(0.95, 1.18, 0.85);
+            mainframe.add(cab, bezel, reelA, reelB, iceEncasement);
+            g.add(mainframe);
+
+            // Descending red-brass funding bar meter on the side
+            const gaugeBack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.1, 0.18), MAT.slate);
+            gaugeBack.position.set(1.35, -0.2, 0.25);
+            const fundDrop = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.72, 0.22), MAT.terracotta);
+            fundDrop.position.set(1.35, -0.82, 0.28);
+            const winterCap = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.48, 4), MAT.ice);
+            winterCap.position.set(1.35, 1.08, 0.25);
+            g.add(gaugeBack, fundDrop, winterCap);
 
             const shards = [];
             for (let i = 0; i < 8; i++) {
                 const a = (i / 8) * Math.PI * 2;
-                const shard = new THREE.Mesh(new THREE.TetrahedronGeometry(0.24, 0), MAT.ice);
-                shard.position.set(Math.cos(a) * 1.85, (i % 2 === 0 ? 0.55 : -0.55), Math.sin(a) * 1.85);
+                const shard = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), MAT.ice);
+                shard.position.set(Math.cos(a) * 1.88, (i % 2 === 0 ? 0.55 : -0.55), Math.sin(a) * 1.88);
                 g.add(shard);
                 shards.push({ mesh: shard, a, y0: shard.position.y });
             }
@@ -1607,55 +1797,66 @@
             enableShadows(g);
 
             ex.update = (t) => {
-                iceMonolith.rotation.y = t * 0.16;
-                chip.rotation.y = t * 0.16;
+                mainframe.rotation.y = Math.sin(t * 0.4) * 0.24;
                 shards.forEach((s, idx) => {
-                    const na = s.a + t * 0.18;
-                    s.mesh.position.set(Math.cos(na) * 1.85, s.y0 + Math.sin(t + idx) * 0.12, Math.sin(na) * 1.85);
-                    s.mesh.rotation.x = t * 0.35 + idx;
+                    const na = s.a + t * 0.16;
+                    s.mesh.position.set(Math.cos(na) * 1.88, s.y0 + Math.sin(t + idx) * 0.1, Math.sin(na) * 1.88);
+                    s.mesh.rotation.x = t * 0.3 + idx;
                 });
             };
         })();
 
-        // --- EXHIBIT 5: 1980s MYCIN & EXPERT SYSTEMS (MEDICAL HELIX) ---
+        // --- EXHIBIT 5: 1980s KNOWLEDGE-BASED AI & STANFORD MYCIN SCANNER ---
         (function buildExhibit5() {
             const ex = createExhibitAnchor(5);
             const g = ex.spinGroup;
 
-            const helixGroup = new THREE.Group();
-            const count = 16;
-            for (let i = 0; i < count; i++) {
-                const y = (i - count / 2) * 0.21;
-                const a = i * 0.45;
-                const r = 0.78;
-                const x1 = Math.cos(a) * r;
-                const z1 = Math.sin(a) * r;
+            const stage = new THREE.Mesh(new THREE.CylinderGeometry(1.78, 1.92, 0.18, 48), MAT.porcelain);
+            stage.position.y = -1.92;
+            const ringBase = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.04, 16, 64), MAT.sage);
+            ringBase.rotation.x = Math.PI / 2;
+            ringBase.position.y = -1.82;
+            g.add(stage, ringBase);
 
-                const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 20), MAT.sage);
-                s1.position.set(x1, y, z1);
-                const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 20), MAT.porcelain);
-                s2.position.set(-x1, y, -z1);
+            // Central Bio-Diagnostic Blood Cell Core inside rotating emerald scanner rings
+            const bloodCore = new THREE.Mesh(new THREE.SphereGeometry(0.46, 36, 36), MAT.terracotta);
+            const cellAura = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 32), MAT.glass);
+            const scanA = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.04, 18, 72), MAT.sage);
+            const scanB = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.032, 18, 72), MAT.brass);
+            scanB.rotation.x = Math.PI / 2.6;
+            g.add(bloodCore, cellAura, scanA, scanB);
 
-                const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, r * 2, 10), MAT.brass);
-                rung.position.set(0, y, 0);
-                rung.rotation.z = Math.PI / 2;
-                rung.rotation.y = -a;
+            // 3 Illuminated IF -> THEN Clinical Knowledge Rule Plates orbiting MYCIN core
+            const rules = [
+                { t1: 'IF FEVER', t2: 'GRAM CHECK', a: 0 },
+                { t1: 'IF BLOOD', t2: 'CULTURE', a: (Math.PI * 2) / 3 },
+                { t1: 'THEN RX', t2: 'ANTIBIOTIC', a: (Math.PI * 4) / 3 }
+            ];
+            const ruleCards = rules.map((r) => {
+                const tex = makeTextPlateTex(r.t1, r.t2, '#064E3B', '#34D399', '#FFFFFF');
+                const card = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.76, 0.76, 0.08),
+                    [MAT.sage, MAT.sage, MAT.sage, MAT.sage, new THREE.MeshBasicMaterial({ map: tex }), new THREE.MeshBasicMaterial({ map: tex })]
+                );
+                card.position.set(Math.cos(r.a) * 1.68, 0.15, Math.sin(r.a) * 1.68);
+                g.add(card);
+                return { mesh: card, a: r.a };
+            });
 
-                helixGroup.add(s1, s2, rung);
-            }
-
-            const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.032, 16, 72), MAT.sage);
-            ringA.rotation.x = Math.PI * 0.42;
-            const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.024, 16, 72), MAT.brass);
-            ringB.rotation.y = Math.PI * 0.35;
-
-            g.add(helixGroup, ringA, ringB);
+            g.scale.setScalar(0.92);
+            g.position.x = 0.24;
             enableShadows(g);
 
             ex.update = (t) => {
-                helixGroup.rotation.y = t * 0.45;
-                ringA.rotation.z = t * 0.3;
-                ringB.rotation.x = -t * 0.25;
+                bloodCore.scale.setScalar(1 + Math.sin(t * 2.8) * 0.06);
+                scanA.rotation.x = t * 0.6;
+                scanA.rotation.y = t * 0.4;
+                scanB.rotation.z = -t * 0.5;
+                ruleCards.forEach((rc, i) => {
+                    const ang = rc.a + t * 0.26;
+                    rc.mesh.position.set(Math.cos(ang) * 1.68, Math.sin(t * 1.2 + i) * 0.28, Math.sin(ang) * 1.68);
+                    rc.mesh.lookAt(rc.mesh.position.x * 2, rc.mesh.position.y, rc.mesh.position.z * 2);
+                });
             };
         })();
 
@@ -1738,131 +1939,187 @@
             };
         })();
 
-        // --- EXHIBIT 7: 1990-2009 DEEP BLUE CHESS KING + KNIGHT + GAUSSIAN WAVE ---
+        // --- EXHIBIT 7: 1997 IBM DEEP BLUE — REAL ANIMATED 3D CHESS MATCH (8x8 BOARD) ---
         (function buildExhibit7() {
             const ex = createExhibitAnchor(7);
             const g = ex.spinGroup;
 
-            const profile = [
-                new THREE.Vector2(0.0, 0.0),
-                new THREE.Vector2(0.52, 0.0),
-                new THREE.Vector2(0.5, 0.13),
-                new THREE.Vector2(0.38, 0.22),
-                new THREE.Vector2(0.22, 0.6),
-                new THREE.Vector2(0.18, 1.08),
-                new THREE.Vector2(0.3, 1.24),
-                new THREE.Vector2(0.24, 1.44),
-                new THREE.Vector2(0.34, 1.54),
-                new THREE.Vector2(0.0, 1.6)
+            const boardGroup = new THREE.Group();
+            boardGroup.position.set(0, -0.35, 0);
+            boardGroup.rotation.set(0.32, -0.45, 0);
+            g.add(boardGroup);
+
+            const SQ = 0.4;
+            const HALF = 3.5;
+
+            // Brass & Slate Championship Chess Board Base + 64 Marble/Obsidian Squares
+            const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(3.52, 0.22, 3.52), MAT.brass);
+            boardFrame.position.y = -0.11;
+            const boardPlinth = new THREE.Mesh(new THREE.BoxGeometry(3.72, 0.16, 3.72), MAT.obsidian);
+            boardPlinth.position.y = -0.28;
+            boardGroup.add(boardPlinth, boardFrame);
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const isLight = (r + c) % 2 === 0;
+                    const tile = new THREE.Mesh(new THREE.BoxGeometry(SQ, 0.04, SQ), isLight ? MAT.porcelain : MAT.obsidian);
+                    tile.position.set((c - HALF) * SQ, 0.02, (r - HALF) * SQ);
+                    boardGroup.add(tile);
+                }
+            }
+
+            // Sculpted Chess Piece Factory
+            const whitePieceMat = MAT.chrome;
+            const blackPieceMat = MAT.cobalt;
+            const kProf = [
+                new THREE.Vector2(0, 0), new THREE.Vector2(0.14, 0), new THREE.Vector2(0.13, 0.06),
+                new THREE.Vector2(0.07, 0.22), new THREE.Vector2(0.11, 0.38), new THREE.Vector2(0.0, 0.44)
             ];
-            const kingGroup = new THREE.Group();
-            const kingBody = new THREE.Mesh(new THREE.LatheGeometry(profile, 40), MAT.chrome);
-            kingBody.position.y = -0.35;
-            const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.32, 0.08), MAT.brass);
-            crossV.position.y = 1.42;
-            const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.08), MAT.brass);
-            crossH.position.y = 1.46;
-            kingGroup.add(kingBody, crossV, crossH);
-            kingGroup.position.set(-0.48, 0.24, 0.1);
-            g.add(kingGroup);
+            const pProf = [
+                new THREE.Vector2(0, 0), new THREE.Vector2(0.11, 0), new THREE.Vector2(0.09, 0.05),
+                new THREE.Vector2(0.05, 0.18), new THREE.Vector2(0.08, 0.26), new THREE.Vector2(0, 0.3)
+            ];
 
-            // Beveled ExtrudeGeometry Obsidian Chess Knight
-            const kShape = new THREE.Shape();
-            kShape.moveTo(-0.36, 0);
-            kShape.lineTo(0.38, 0);
-            kShape.lineTo(0.34, 0.18);
-            kShape.lineTo(0.22, 0.45);
-            kShape.lineTo(0.32, 0.86);
-            kShape.lineTo(0.18, 1.22);
-            kShape.lineTo(0.06, 1.42);
-            kShape.lineTo(-0.14, 1.32);
-            kShape.lineTo(-0.38, 1.02);
-            kShape.lineTo(-0.28, 0.84);
-            kShape.lineTo(-0.04, 0.86);
-            kShape.lineTo(-0.18, 0.46);
-            kShape.lineTo(-0.32, 0.18);
-            kShape.closePath();
+            function makePiece(type, isWhite) {
+                const pm = isWhite ? whitePieceMat : blackPieceMat;
+                const grp = new THREE.Group();
+                const lathe = new THREE.Mesh(new THREE.LatheGeometry(type === 'P' ? pProf : kProf, 24), pm);
+                grp.add(lathe);
+                if (type === 'K') {
+                    const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 0.03), MAT.brass); c1.position.y = 0.48;
+                    const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.03, 0.03), MAT.brass); c2.position.y = 0.5;
+                    grp.add(c1, c2);
+                } else if (type === 'Q') {
+                    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 14), MAT.brass); crown.position.y = 0.46;
+                    grp.add(crown);
+                } else if (type === 'N') {
+                    const head = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.18), pm);
+                    head.position.set(0, 0.34, 0.03);
+                    head.rotation.x = 0.3;
+                    grp.add(head);
+                }
+                return grp;
+            }
 
-            const knight = new THREE.Mesh(
-                new THREE.ExtrudeGeometry(kShape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3 }),
-                MAT.obsidian
-            );
-            knight.position.set(0.75, -0.08, -0.2);
-            knight.rotation.y = -0.35;
-            g.add(knight);
+            function sqToVec(col, row) {
+                return new THREE.Vector3((col - HALF) * SQ, 0.04, (row - HALF) * SQ);
+            }
 
-            // Live 36x36 Gaussian probability wave mesh
-            const waveGeo = new THREE.PlaneGeometry(3.8, 3.8, 34, 34);
-            waveGeo.rotateX(-Math.PI / 2);
-            const baseWavePos = waveGeo.attributes.position.array.slice();
-            const waveMat = new THREE.MeshStandardMaterial({
-                color: '#1E4FD6',
-                wireframe: true,
-                transparent: true,
-                opacity: 0.48
+            // Key pieces from Deep Blue (White) vs Kasparov (Black) endgame
+            const pieceDefs = [
+                { id: 'wK', type: 'K', w: true, c: 6, r: 7 },
+                { id: 'wQ', type: 'Q', w: true, c: 3, r: 6 },
+                { id: 'wN', type: 'N', w: true, c: 5, r: 5 },
+                { id: 'wR', type: 'R', w: true, c: 4, r: 7 },
+                { id: 'wP1', type: 'P', w: true, c: 4, r: 4 },
+                { id: 'wP2', type: 'P', w: true, c: 6, r: 6 },
+                { id: 'bK', type: 'K', w: false, c: 4, r: 0 },
+                { id: 'bQ', type: 'Q', w: false, c: 2, r: 1 },
+                { id: 'bN', type: 'N', w: false, c: 2, r: 2 },
+                { id: 'bR', type: 'R', w: false, c: 7, r: 0 },
+                { id: 'bP1', type: 'P', w: false, c: 3, r: 3 },
+                { id: 'bP2', type: 'P', w: false, c: 6, r: 1 }
+            ];
+
+            const pieces = {};
+            pieceDefs.forEach((d) => {
+                const m = makePiece(d.type, d.w);
+                m.position.copy(sqToVec(d.c, d.r));
+                boardGroup.add(m);
+                pieces[d.id] = { mesh: m, startC: d.c, startR: d.r, c: d.c, r: d.r };
             });
-            const waveMesh = new THREE.Mesh(waveGeo, waveMat);
-            waveMesh.position.y = -1.25;
-            g.add(waveMesh);
+
+            // Glowing cobalt target ring highlighting active square
+            const targetRing = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.022, 12, 32), MAT.cyan);
+            targetRing.rotation.x = Math.PI / 2;
+            targetRing.position.y = 0.05;
+            boardGroup.add(targetRing);
+
+            // Continuous 6-move Deep Blue tactical match loop
+            const moves = [
+                { id: 'wN', fc: 5, fr: 5, tc: 4, tr: 3 },
+                { id: 'bP1', fc: 3, fr: 3, tc: 4, tr: 3, cap: 'wN' },
+                { id: 'wP1', fc: 4, fr: 4, tc: 4, tr: 3, cap: 'bP1' },
+                { id: 'bQ', fc: 2, fr: 1, tc: 1, tr: 3 },
+                { id: 'wQ', fc: 3, fr: 6, tc: 4, tr: 1 },
+                { id: 'bK', fc: 4, fr: 0, tc: 3, tr: 0 }
+            ];
 
             enableShadows(g);
 
             ex.update = (t) => {
-                kingGroup.rotation.y = t * 0.42;
-                kingGroup.position.y = 0.24 + Math.sin(t * 1.4) * 0.07;
-                knight.position.y = -0.06 + Math.cos(t * 1.4) * 0.07;
-                const pos = waveGeo.attributes.position.array;
-                for (let i = 0; i < pos.length; i += 3) {
-                    const x = baseWavePos[i];
-                    const z = baseWavePos[i + 2];
-                    const r = Math.sqrt(x * x + z * z);
-                    pos[i + 1] = Math.exp(-r * 0.55) * 0.55 * Math.cos(r * 2.5 - t * 2.2);
+                boardGroup.rotation.y = -0.45 + Math.sin(t * 0.22) * 0.22;
+                const cycleLen = moves.length + 1;
+                const stepTime = 1.65;
+                const total = (t / stepTime) % cycleLen;
+                const mIdx = Math.floor(total);
+                const frac = total - mIdx;
+
+                // Reset all pieces cleanly at loop boundary, then replay up to mIdx
+                pieceDefs.forEach((d) => {
+                    const p = pieces[d.id];
+                    p.mesh.visible = true;
+                    p.mesh.position.copy(sqToVec(d.startC, d.startR));
+                });
+
+                for (let i = 0; i < Math.min(mIdx, moves.length); i++) {
+                    const mv = moves[i];
+                    pieces[mv.id].mesh.position.copy(sqToVec(mv.tc, mv.tr));
+                    if (mv.cap) pieces[mv.cap].mesh.visible = false;
                 }
-                waveGeo.attributes.position.needsUpdate = true;
+
+                if (mIdx < moves.length) {
+                    const cur = moves[mIdx];
+                    const fromV = sqToVec(cur.fc, cur.fr);
+                    const toV = sqToVec(cur.tc, cur.tr);
+                    const ease = frac < 0.72 ? (frac / 0.72) : 1.0;
+                    const smooth = ease * ease * (3 - 2 * ease);
+                    pieces[cur.id].mesh.position.lerpVectors(fromV, toV, smooth);
+                    pieces[cur.id].mesh.position.y += Math.sin(smooth * Math.PI) * 0.58;
+                    if (cur.cap && smooth > 0.78) pieces[cur.cap].mesh.visible = false;
+                    targetRing.position.set(toV.x, 0.055, toV.z);
+                    targetRing.scale.setScalar(0.9 + Math.sin(t * 8) * 0.1);
+                }
             };
         })();
 
-        // --- EXHIBIT 8: 2018-2022 GPT NEURAL SPHERE + 3D EXTRUDING ADOPTION BARS ---
+        // --- EXHIBIT 8: 2022 CHATGPT 3D BLOSSOM + 3D STUDIO RENDER + 100M PILLARS ---
         (function buildExhibit8() {
             const ex = createExhibitAnchor(8);
             const g = ex.spinGroup;
 
-            const orbGroup = new THREE.Group();
-            orbGroup.position.y = 0.72;
-            const coreSphere = new THREE.Mesh(new THREE.IcosahedronGeometry(0.88, 2), new THREE.MeshStandardMaterial({
-                color: '#4338CA',
-                wireframe: true,
-                transparent: true,
-                opacity: 0.35
-            }));
-            orbGroup.add(coreSphere);
-
-            const nCount = 72;
-            const nodeGeo = new THREE.SphereGeometry(0.055, 12, 12);
-            for (let i = 0; i < nCount; i++) {
-                const phi = Math.acos(1 - (2 * (i + 0.5)) / nCount);
-                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-                const r = 1.05;
-                const node = new THREE.Mesh(nodeGeo, i % 4 === 0 ? MAT.brass : MAT.indigo);
-                node.position.set(
-                    r * Math.sin(phi) * Math.cos(theta),
-                    r * Math.sin(phi) * Math.sin(theta),
-                    r * Math.cos(phi)
+            // Sculpted 6-Petal Interlocking Emerald & Gold ChatGPT 3D Blossom
+            const emblem = new THREE.Group();
+            emblem.position.set(-0.65, 0.92, 0.35);
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                const petal = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.42, 0.095, 18, 48),
+                    i % 2 === 0 ? MAT.sage : MAT.brass
                 );
-                orbGroup.add(node);
+                petal.position.set(Math.cos(a) * 0.32, Math.sin(a) * 0.32, Math.sin(a * 2) * 0.04);
+                petal.rotation.set(0.32 * Math.sin(a), 0.32 * Math.cos(a), a);
+                emblem.add(petal);
             }
-            g.add(orbGroup);
+            const emblemCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 1), MAT.porcelain);
+            emblem.add(emblemCore);
+            g.add(emblem);
 
-            const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.16, 1.3), MAT.warmStone);
+            // Framed 3D ChatGPT Render Gallery Easel beside the blossom
+            const gptArt = makeFramedArtEasel('./assets/slide-08-gpt-v2.jpg', 1.85, 1.06, MAT.sage);
+            gptArt.position.set(1.02, 0.75, -0.25);
+            gptArt.rotation.y = -0.28;
+            g.add(gptArt);
+
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.16, 1.35), MAT.warmStone);
             plinth.position.y = -1.85;
             g.add(plinth);
 
             const barSpecs = [
-                { x: -0.9, targetH: 0.28, mat: MAT.indigo },
-                { x: 0.0, targetH: 0.65, mat: MAT.chrome },
-                { x: 0.9, targetH: 1.38, mat: MAT.obsidian }
+                { x: -0.95, targetH: 0.32, mat: MAT.slate },
+                { x: 0.0, targetH: 0.72, mat: MAT.chrome },
+                { x: 0.95, targetH: 1.38, mat: MAT.sage }
             ];
-
             const bars = barSpecs.map((spec) => {
                 const b = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.0, 0.46), spec.mat);
                 b.position.set(spec.x, -1.77, 0);
@@ -1873,9 +2130,10 @@
             enableShadows(g);
 
             ex.update = (t, proximity) => {
-                orbGroup.rotation.y = t * 0.36;
-                orbGroup.rotation.x = Math.sin(t * 0.4) * 0.22;
-                const extrude = Math.max(0.25, Math.min(1.0, 1.15 - proximity * 0.55));
+                emblem.rotation.z = t * 0.38;
+                emblem.rotation.y = Math.sin(t * 0.6) * 0.25;
+                gptArt.position.y = 0.75 + Math.sin(t * 1.1) * 0.05;
+                const extrude = Math.max(0.28, Math.min(1.0, 1.15 - proximity * 0.55));
                 bars.forEach((b) => {
                     const h = b.targetH * extrude;
                     b.mesh.scale.y = h;
@@ -1884,90 +2142,115 @@
             };
         })();
 
-        // --- EXHIBIT 9: 2023-2024 GEMINI PRISM + 3D AUDIO WAVEFORM + REASONING ---
+        // --- EXHIBIT 9: 2023-24 MULTIMODAL AI — 3D GEMINI CRYSTAL STAR + VOICE + REASONING ---
         (function buildExhibit9() {
             const ex = createExhibitAnchor(9);
             const g = ex.spinGroup;
 
-            const prism = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 1.9, 3), MAT.glass);
-            prism.rotation.y = Math.PI * 0.15;
-            g.add(prism);
+            // Sculpted 3D Four-Pointed Gemini Crystal Star
+            const starShape = new THREE.Shape();
+            starShape.moveTo(0, 1.12);
+            starShape.quadraticCurveTo(0.18, 0.18, 1.12, 0);
+            starShape.quadraticCurveTo(0.18, -0.18, 0, -1.12);
+            starShape.quadraticCurveTo(-0.18, -0.18, -1.12, 0);
+            starShape.quadraticCurveTo(-0.18, 0.18, 0, 1.12);
+            const starGeo = new THREE.ExtrudeGeometry(starShape, {
+                depth: 0.24, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.09, bevelSegments: 4
+            });
+            starGeo.center();
+            const geminiStar = new THREE.Mesh(starGeo, MAT.violet);
+            geminiStar.position.set(-0.72, 0.45, 0.35);
 
-            const innerBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.75, 24), MAT.violet);
-            g.add(innerBeam);
+            const gemHalo = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.032, 16, 72), MAT.cyan);
+            gemHalo.position.copy(geminiStar.position);
+            gemHalo.rotation.x = Math.PI / 2.6;
+            g.add(geminiStar, gemHalo);
+
+            // Framed 3D Gemini Render Easel cleanly beside the 3D crystal star
+            const gemArt = makeFramedArtEasel('./assets/slide-09-multimodal-v2.jpg', 1.85, 1.06, MAT.violet);
+            gemArt.position.set(1.05, 0.68, -0.25);
+            gemArt.rotation.y = -0.28;
+            g.add(gemArt);
 
             const eqBars = [];
             for (let i = 0; i < 16; i++) {
                 const a = (i / 16) * Math.PI * 2;
-                const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.65, 12), i % 2 === 0 ? MAT.violet : MAT.brass);
-                bar.position.set(Math.cos(a) * 1.65, -0.5, Math.sin(a) * 1.65);
+                const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.62, 12), i % 2 === 0 ? MAT.cyan : MAT.brass);
+                bar.position.set(Math.cos(a) * 1.65, -0.85, Math.sin(a) * 1.65);
                 g.add(bar);
                 eqBars.push({ mesh: bar, phase: i * 0.45 });
             }
 
-            const frame = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.78, 0.04), MAT.glass);
-            frame.position.set(-1.35, 1.05, 0.55);
-            frame.rotation.y = 0.45;
-            const reasonCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), MAT.brass);
-            reasonCrystal.position.set(1.35, 1.15, -0.4);
-            g.add(frame, reasonCrystal);
-
             enableShadows(g);
 
             ex.update = (t) => {
-                prism.rotation.y = t * 0.28;
-                innerBeam.rotation.y = -t * 0.4;
-                reasonCrystal.rotation.y = t * 0.8;
-                reasonCrystal.rotation.x = t * 0.4;
+                geminiStar.rotation.y = t * 0.55;
+                gemHalo.rotation.z = -t * 0.45;
+                gemArt.position.y = 0.68 + Math.sin(t * 1.2) * 0.05;
                 eqBars.forEach((b) => {
-                    const s = 0.45 + 0.85 * Math.abs(Math.sin(t * 2.4 + b.phase));
+                    const s = 0.42 + 0.85 * Math.abs(Math.sin(t * 2.5 + b.phase));
                     b.mesh.scale.y = s;
-                    b.mesh.position.y = -0.75 + s * 0.32;
+                    b.mesh.position.y = -1.1 + s * 0.32;
                 });
             };
         })();
 
-        // --- EXHIBIT 10: UPGRADED 2025-2026 AUTONOMOUS MICRO-ROBOTIC AGENT DRONES & SCIENCE ---
+        // --- EXHIBIT 10: HYPER-ADVANCED 2025-2026 AGENTIC ECOSYSTEM & SCIENCE ---
         (function buildExhibit10() {
             const ex = createExhibitAnchor(10);
             const g = ex.spinGroup;
 
-            // Central Quantum Core + DNA Science Helix + Telescope Rings
-            const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), MAT.brass);
-            const glassShell = new THREE.Mesh(new THREE.SphereGeometry(0.76, 32, 32), MAT.glass);
-            const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.03, 16, 84), MAT.sage);
+            const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.88, 0.16, 48), MAT.obsidian);
+            ped.position.y = -1.94;
+            g.add(ped);
+
+            // Multi-layered Quantum Sapphire & Gold Brain Planet
+            const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.56, 2), MAT.cyan);
+            const goldCage = new THREE.Mesh(new THREE.TorusKnotGeometry(0.74, 0.036, 96, 12, 2, 3), MAT.brass);
+            const glassShell = new THREE.Mesh(new THREE.SphereGeometry(0.96, 36, 36), MAT.glass);
+            const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.038, 18, 96), MAT.sage);
             ring1.rotation.x = Math.PI * 0.38;
-            const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.96, 0.024, 16, 84), MAT.darkBrass);
+            const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.028, 18, 96), MAT.brass);
             ring2.rotation.y = Math.PI * 0.34;
             ring2.rotation.x = -Math.PI * 0.2;
-            g.add(core, glassShell, ring1, ring2);
+            const ring3 = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.024, 16, 84), MAT.cyan);
+            ring3.rotation.y = -Math.PI * 0.4;
+            g.add(core, goldCage, glassShell, ring1, ring2, ring3);
 
-            // 6 Sculpted Autonomous Micro-Robotic Agent Drones
+            // Framed 2026 Agentic Render plaque in upper-back
+            const finArt = makeFramedArtEasel('./assets/slide-10-agentic-v2.jpg', 1.68, 0.96, MAT.sage);
+            finArt.position.set(1.25, 1.32, -0.75);
+            finArt.rotation.y = -0.35;
+            g.add(finArt);
+
+            // 6 Autonomous Micro-Robotic Agent Drones + Scientific DNA Nodes
             const agents = [];
             for (let i = 0; i < 6; i++) {
                 const drone = new THREE.Group();
-                const hull = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 16), MAT.porcelain);
-                hull.scale.set(1.25, 0.78, 1.0);
-                const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 20), MAT.obsidian);
+                const hull = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), MAT.porcelain);
+                hull.scale.set(1.3, 0.78, 1.0);
+                const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.08, 20), MAT.obsidian);
                 visor.position.y = 0.01;
-                const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.018, 10, 28), i % 2 === 0 ? MAT.sage : MAT.brass);
+                const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.02, 10, 28), i % 2 === 0 ? MAT.sage : MAT.brass);
                 coreRing.rotation.x = Math.PI / 2;
-                const finL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.2), MAT.chrome);
-                finL.position.set(-0.19, -0.02, 0);
+                const finL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.15, 0.22), MAT.cyan);
+                finL.position.set(-0.2, -0.02, 0);
                 const finR = finL.clone();
-                finR.position.x = 0.19;
-
+                finR.position.x = 0.2;
                 drone.add(hull, visor, coreRing, finL, finR);
                 g.add(drone);
-                agents.push({ group: drone, radius: 1.48 + (i % 3) * 0.34, speed: 0.52 + i * 0.09, offset: i * 1.05, tilt: (i % 2 === 0 ? 0.52 : -0.44) });
+                agents.push({ group: drone, radius: 1.52 + (i % 3) * 0.34, speed: 0.56 + i * 0.09, offset: i * 1.05, tilt: (i % 2 === 0 ? 0.52 : -0.44) });
             }
 
             enableShadows(g);
 
             ex.update = (t) => {
                 core.rotation.y = t * 0.45;
-                ring1.rotation.z = t * 0.25;
-                ring2.rotation.z = -t * 0.2;
+                goldCage.rotation.y = -t * 0.35;
+                goldCage.rotation.x = t * 0.22;
+                ring1.rotation.z = t * 0.28;
+                ring2.rotation.z = -t * 0.22;
+                ring3.rotation.x = t * 0.25;
                 agents.forEach((a) => {
                     const ang = t * a.speed + a.offset;
                     a.group.position.set(
@@ -1979,6 +2262,262 @@
                 });
             };
         })();
+
+        // --- EXHIBIT 11: CELEBRATORY APPRECIATION TROPHY & GOLDEN STAR CROWN ---
+        (function buildExhibit11() {
+            const ex = createExhibitAnchor(11);
+            const g = ex.spinGroup;
+
+            const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.65, 0.22, 48), MAT.obsidian);
+            ped1.position.y = -1.92;
+            const ped2 = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.24, 0.16, 48), MAT.brass);
+            ped2.position.y = -1.73;
+            const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 1.15, 28), MAT.chrome);
+            pillar.position.y = -1.08;
+
+            const starCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 1), MAT.brass);
+            starCore.position.y = 0.2;
+            const innerCobalt = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), MAT.cobalt);
+            innerCobalt.position.y = 0.2;
+
+            const laurelA = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.045, 18, 72), MAT.brass);
+            laurelA.position.y = 0.2;
+            laurelA.rotation.x = 0.48;
+            const laurelB = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.036, 18, 72), MAT.cobalt);
+            laurelB.position.y = 0.2;
+            laurelB.rotation.y = 0.65;
+            laurelB.rotation.x = -0.35;
+
+            const sparks = [];
+            for (let i = 0; i < 14; i++) {
+                const a = (i / 14) * Math.PI * 2;
+                const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), i % 2 === 0 ? MAT.brass : MAT.cyan);
+                sp.position.set(Math.cos(a) * 1.65, 0.2 + Math.sin(a * 2) * 0.55, Math.sin(a) * 1.65);
+                g.add(sp);
+                sparks.push({ mesh: sp, a, phase: i * 0.6 });
+            }
+
+            g.add(ped1, ped2, pillar, starCore, innerCobalt, laurelA, laurelB);
+            enableShadows(g);
+
+            ex.update = (t) => {
+                starCore.rotation.y = t * 0.45;
+                innerCobalt.rotation.y = -t * 0.7;
+                laurelA.rotation.z = t * 0.35;
+                laurelB.rotation.z = -t * 0.28;
+                sparks.forEach((s, idx) => {
+                    const ang = s.a + t * 0.3;
+                    s.mesh.position.set(Math.cos(ang) * 1.65, 0.2 + Math.sin(t * 1.6 + s.phase) * 0.65, Math.sin(ang) * 1.65);
+                    s.mesh.rotation.y = t + idx;
+                });
+            };
+        })();
+
+        /* =========================================================
+           5B. EXPRESSIVE 3D COMPANION ROBOT ("NOVA-3D") WITH GESTURES
+           ========================================================= */
+        const MOODS = [
+            { key: 'wave',     label: 'Waving Hello',   eye: 'happy',    hex: '#B45309' },
+            { key: 'think',    label: 'Deep Thinking',  eye: 'think',    hex: '#B45309' },
+            { key: 'eureka',   label: 'Presenting 6',   eye: 'sparkle',  hex: '#B45309' },
+            { key: 'laugh',    label: 'Laughing',       eye: 'laugh',    hex: '#1D4ED8' },
+            { key: 'shiver',   label: 'Freezing Cold',  eye: 'shiver',   hex: '#0369A1' },
+            { key: 'cheer',    label: 'Cheering',       eye: 'happy',    hex: '#047857' },
+            { key: 'facepalm', label: 'Concerned',      eye: 'sad',      hex: '#B91C1C' },
+            { key: 'focus',    label: 'Chess Strategy', eye: 'focus',    hex: '#1D4ED8' },
+            { key: 'amazed',   label: 'Amazed 100M',    eye: 'amazed',   hex: '#047857' },
+            { key: 'conduct',  label: 'Multimodal',     eye: 'sparkle',  hex: '#6D28D9' },
+            { key: 'victory',  label: 'Victory 2026',   eye: 'star',     hex: '#047857' },
+            { key: 'thanks',   label: 'Thank You!',     eye: 'happy',    hex: '#B45309' }
+        ];
+
+        const robotCanvas = document.createElement('canvas');
+        robotCanvas.width = 256; robotCanvas.height = 128;
+        const rCtx = robotCanvas.getContext('2d');
+        const robotFaceTex = new THREE.CanvasTexture(robotCanvas);
+        robotFaceTex.encoding = THREE.sRGBEncoding;
+
+        function updateRobotFace(moodObj) {
+            rCtx.fillStyle = '#090D16';
+            rCtx.fillRect(0, 0, 256, 128);
+            const col = moodObj.hex || '#38BDF8';
+            rCtx.strokeStyle = col;
+            rCtx.fillStyle = col;
+            rCtx.lineWidth = 10;
+            rCtx.lineCap = 'round';
+
+            const drawEyePair = (type) => {
+                [-56, 56].forEach((ox) => {
+                    const cx = 128 + ox, cy = 62;
+                    rCtx.beginPath();
+                    if (type === 'laugh' || type === 'happy') {
+                        rCtx.arc(cx, cy + 8, 22, Math.PI * 1.15, Math.PI * 1.85);
+                        rCtx.stroke();
+                    } else if (type === 'think') {
+                        if (ox < 0) {
+                            rCtx.arc(cx, cy - 6, 16, 0, Math.PI * 2);
+                            rCtx.fill();
+                        } else {
+                            rCtx.moveTo(cx - 20, cy);
+                            rCtx.lineTo(cx + 20, cy - 4);
+                            rCtx.stroke();
+                        }
+                    } else if (type === 'shiver') {
+                        rCtx.moveTo(cx - 18, cy - 12); rCtx.lineTo(cx + 12, cy); rCtx.lineTo(cx - 18, cy + 12);
+                        if (ox > 0) {
+                            rCtx.moveTo(cx + 18, cy - 12); rCtx.lineTo(cx - 12, cy); rCtx.lineTo(cx + 18, cy + 12);
+                        }
+                        rCtx.stroke();
+                    } else if (type === 'sad') {
+                        rCtx.arc(cx, cy - 10, 20, Math.PI * 0.15, Math.PI * 0.85);
+                        rCtx.stroke();
+                    } else if (type === 'focus') {
+                        rCtx.fillRect(cx - 22, cy - 7, 44, 14);
+                    } else if (type === 'amazed' || type === 'sparkle' || type === 'star') {
+                        rCtx.arc(cx, cy, 20, 0, Math.PI * 2);
+                        rCtx.fill();
+                        rCtx.fillStyle = '#FFFFFF';
+                        rCtx.beginPath();
+                        rCtx.arc(cx - 6, cy - 6, 6, 0, Math.PI * 2);
+                        rCtx.fill();
+                        rCtx.fillStyle = col;
+                    }
+                });
+            };
+            drawEyePair(moodObj.eye);
+            robotFaceTex.needsUpdate = true;
+        }
+
+        const companionRobot = new THREE.Group();
+        const novaBody = new THREE.Group();
+        const novaTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.56, 28), MAT.porcelain);
+        const novaChest = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.06, 24), MAT.cyan);
+        novaChest.rotation.x = Math.PI / 2;
+        novaChest.position.set(0, 0.06, 0.25);
+        const novaRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.024, 14, 42), MAT.brass);
+        novaRing.rotation.x = Math.PI / 2;
+        novaRing.position.y = -0.34;
+        novaBody.add(novaTorso, novaChest, novaRing);
+
+        const novaHead = new THREE.Group();
+        novaHead.position.y = 0.52;
+        const headShell = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.44, 0.46), MAT.porcelain);
+        const visor = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.28), new THREE.MeshBasicMaterial({ map: robotFaceTex }));
+        visor.position.z = 0.235;
+        const antL = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 12), MAT.brass);
+        antL.position.set(-0.22, 0.28, 0);
+        const antR = antL.clone();
+        antR.position.x = 0.22;
+        novaHead.add(headShell, visor, antL, antR);
+
+        function makeNovaArm(side) {
+            const shoulder = new THREE.Group();
+            shoulder.position.set(side * 0.36, 0.16, 0);
+            const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.34, 16), MAT.chrome);
+            upper.position.y = -0.17;
+            const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), MAT.brass);
+            hand.position.y = -0.36;
+            shoulder.add(upper, hand);
+            return shoulder;
+        }
+        const novaArmL = makeNovaArm(-1);
+        const novaArmR = makeNovaArm(1);
+
+        companionRobot.add(novaBody, novaHead, novaArmL, novaArmR);
+        companionRobot.scale.setScalar(0.76);
+        enableShadows(companionRobot);
+        scene.add(companionRobot);
+
+        let robotEnabled = true;
+        updateRobotFace(MOODS[0]);
+
+        function updateCompanionRobot(t, idx, camP, lookP, isMobile) {
+            const show = robotEnabled && !isMobile && captureIndex === null;
+            companionRobot.visible = show;
+            if (!show) return;
+
+            const mood = MOODS[idx] || MOODS[0];
+            // Float smoothly in the camera-foreground lower-center-right zone (clear of left text & right exhibit!)
+            const forward = lookP.clone().sub(camP).normalize();
+            const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+            const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+
+            const targetPos = camP.clone()
+                .addScaledVector(forward, 5.25)
+                .addScaledVector(right, -0.14)
+                .addScaledVector(up, -1.32);
+            if (companionRobot.position.distanceTo(targetPos) > 4.5) {
+                companionRobot.position.copy(targetPos);
+            } else {
+                companionRobot.position.lerp(targetPos, 0.32);
+            }
+            companionRobot.lookAt(camP.x, camP.y - 0.55, camP.z);
+
+            // Reset joint targets before applying per-slide expressive body language
+            let bobY = Math.sin(t * 2.4) * 0.05;
+            let bodyX = 0, bodyZ = 0, headX = 0, headY = 0, headZ = 0;
+            let lArmZ = -0.25, lArmX = 0, rArmZ = 0.25, rArmX = 0;
+
+            if (mood.key === 'wave') {
+                rArmZ = 2.45 + Math.sin(t * 7.5) * 0.35;
+                headZ = 0.12;
+            } else if (mood.key === 'think') {
+                rArmZ = 1.65; rArmX = -1.25;
+                headZ = -0.22; headX = -0.12;
+                bodyZ = 0.06;
+            } else if (mood.key === 'eureka') {
+                rArmZ = 1.35 + Math.sin(t * 3) * 0.15; rArmX = -0.4;
+                headY = -0.28;
+            } else if (mood.key === 'laugh') {
+                bobY = Math.abs(Math.sin(t * 8.5)) * 0.16;
+                headX = -0.25 + Math.sin(t * 14) * 0.08;
+                lArmZ = -0.9; rArmZ = 0.9;
+                bodyX = -0.12;
+            } else if (mood.key === 'shiver') {
+                bodyZ = Math.sin(t * 36) * 0.07;
+                headY = Math.sin(t * 28) * 0.08;
+                lArmZ = 0.65; lArmX = -0.95;
+                rArmZ = -0.65; rArmX = -0.95;
+            } else if (mood.key === 'cheer') {
+                bobY = Math.abs(Math.sin(t * 5)) * 0.12;
+                rArmZ = 2.55; lArmZ = -0.55;
+            } else if (mood.key === 'facepalm') {
+                headX = 0.25; headY = Math.sin(t * 2.8) * 0.24;
+                rArmZ = 1.85; rArmX = -1.35;
+                bodyX = 0.12;
+            } else if (mood.key === 'focus') {
+                bodyX = 0.22; headX = -0.1; headY = Math.sin(t * 1.4) * 0.22;
+                lArmZ = -0.45; lArmX = -0.8; rArmZ = 0.45; rArmX = -0.8;
+            } else if (mood.key === 'amazed') {
+                bobY = Math.sin(t * 4) * 0.1;
+                lArmZ = -2.45; rArmZ = 2.45;
+                headX = -0.16;
+            } else if (mood.key === 'conduct') {
+                lArmZ = -1.2 + Math.sin(t * 3.8) * 0.55;
+                rArmZ = 1.2 + Math.cos(t * 3.8) * 0.55;
+                lArmX = -0.55; rArmX = -0.55;
+                headZ = Math.sin(t * 1.9) * 0.14;
+            } else if (mood.key === 'victory') {
+                bobY = Math.sin(t * 4.5) * 0.14;
+                lArmZ = -2.55; rArmZ = 2.55;
+                novaRing.rotation.z = t * 4.5;
+            } else if (mood.key === 'thanks') {
+                bobY = Math.sin(t * 3.2) * 0.08;
+                headX = 0.12 + Math.sin(t * 2.2) * 0.06;
+                lArmZ = -2.25 + Math.sin(t * 6.5) * 0.28;
+                rArmZ = 2.25 - Math.sin(t * 6.5) * 0.28;
+                novaRing.rotation.z = t * 3.5;
+            }
+
+            novaBody.position.y = bobY;
+            novaBody.rotation.set(bodyX, 0, bodyZ);
+            novaHead.position.y = 0.52 + bobY;
+            novaHead.rotation.set(headX, headY, headZ);
+            novaArmL.position.y = 0.16 + bobY;
+            novaArmR.position.y = 0.16 + bobY;
+            novaArmL.rotation.set(lArmX, 0, lArmZ);
+            novaArmR.rotation.set(rArmX, 0, rArmZ);
+        }
 
         /* =========================================================
            6. CAMERA CURVE, SMOOTH 3D SCROLL & DRAG-TO-INSPECT
@@ -2079,6 +2618,10 @@
             lightboxDesc.textContent = ch.plateDesc;
 
             if (playAudio) sound.playEraChime(ch.chime);
+            const mood = MOODS[idx] || MOODS[0];
+            updateRobotFace(mood);
+            const dh = document.getElementById('dragHint');
+            if (dh) dh.textContent = robotEnabled ? `NOVA 3D • ${mood.label} • Drag Exhibit to Rotate` : 'Scroll to Explore • Drag 3D Exhibit to Rotate';
 
             let html = `
                 <div class="chapter-kicker"><span class="chapter-rule"></span><span>${ch.kicker}</span></div>
@@ -2110,7 +2653,7 @@
             if (ch.isCover) {
                 const rawName = localStorage.getItem('ai_ex_name');
                 const rawUni = localStorage.getItem('ai_ex_uni');
-                const nameVal = rawName && rawName !== '[Your Name]' ? rawName : 'Omar Abdelhalim Mohamed';
+                const nameVal = rawName && rawName !== '[Your Name]' ? rawName : 'Omar Abdelalim Mohamed';
                 const uniVal = rawUni && rawUni !== '[University / Department]' ? rawUni : 'Nahda University in Beni Suef';
                 const yearVal = localStorage.getItem('ai_ex_year') || '2026';
                 html += `
@@ -2126,6 +2669,31 @@
                         <span>Scroll to Begin (1950) →</span>
                     </button>
                 `;
+            } else if (ch.isThanks) {
+                const rawName = localStorage.getItem('ai_ex_name');
+                const rawUni = localStorage.getItem('ai_ex_uni');
+                const nameVal = rawName && rawName !== '[Your Name]' ? rawName : 'Omar Abdelalim Mohamed';
+                const uniVal = rawUni && rawUni !== '[University / Department]' ? rawUni : 'Nahda University in Beni Suef';
+                html += `<div class="thanks-list">` + ch.honorees.map((h) => `
+                    <div class="thanks-card">
+                        <div>
+                            <span class="thanks-badge">${h.badge}</span>
+                            <div class="thanks-name">${h.name}</div>
+                        </div>
+                        <div class="thanks-ar">${h.sub}</div>
+                    </div>
+                `).join('') + `</div>
+                <div class="cover-byline" style="margin-top:0.25rem;">
+                    <span><strong>${nameVal}</strong></span>
+                    <span>·</span>
+                    <span>${uniVal}</span>
+                    <span>·</span>
+                    <span>2026</span>
+                </div>
+                <button class="scroll-cue" id="restartJourneyBtn" type="button">
+                    <span class="scroll-cue-line"></span>
+                    <span>↺ Back to Start (Cover)</span>
+                </button>`;
             } else if (ch.facts) {
                 html += `<ul class="facts-list">` + ch.facts.map((f) => `
                     <li class="fact-item">
@@ -2148,6 +2716,8 @@
                 editorialColumn.classList.remove('is-transitioning');
                 const startBtn = document.getElementById('startJourneyBtn');
                 if (startBtn) startBtn.addEventListener('click', () => scrollToChapter(1));
+                const restartBtn = document.getElementById('restartJourneyBtn');
+                if (restartBtn) restartBtn.addEventListener('click', () => scrollToChapter(0));
                 editorialColumn.querySelectorAll('.editable-field').forEach((el) => {
                     el.addEventListener('input', () => {
                         localStorage.setItem(el.dataset.k, el.textContent.trim() || el.textContent);
@@ -2205,6 +2775,17 @@
             btn.classList.toggle('is-active', !on);
         });
 
+        document.getElementById('robotBtn').addEventListener('click', () => {
+            sound.playClick(640);
+            robotEnabled = !robotEnabled;
+            const btn = document.getElementById('robotBtn');
+            btn.textContent = robotEnabled ? 'Robot: On' : 'Robot: Off';
+            btn.classList.toggle('is-active', !robotEnabled);
+            const dh = document.getElementById('dragHint');
+            const mood = MOODS[activeChapter] || MOODS[0];
+            if (dh) dh.textContent = robotEnabled ? `NOVA 3D • ${mood.label} • Drag Exhibit to Rotate` : 'Scroll to Explore • Drag 3D Exhibit to Rotate';
+        });
+
         document.getElementById('notesBtn').addEventListener('click', () => {
             sound.playClick(580);
             notesOpen = !notesOpen;
@@ -2251,6 +2832,8 @@
                 togglePlate();
             } else if (e.key === 's' || e.key === 'S') {
                 document.getElementById('soundBtn').click();
+            } else if (e.key === 'r' || e.key === 'R') {
+                document.getElementById('robotBtn').click();
             } else if (e.key === 'e' || e.key === 'E') {
                 document.getElementById('editBtn').click();
             } else if (e.key === 'f' || e.key === 'F') {
@@ -2332,6 +2915,8 @@
             keyLight.position.set(curEx.baseX + 5.5, 7.5, curEx.baseZ + 6.5);
             keyLight.target.position.set(curEx.baseX, -0.5, curEx.baseZ);
             fillLight.position.set(curEx.baseX - 6.0, 3.0, curEx.baseZ + 4.0);
+
+            updateCompanionRobot(t, activeChapter, camPos, lookPos, isMobile);
 
             // Strict isolation: only render active exhibit (no neighboring ghost behind it)
             const continuousIdx = smoothProgress * (CHAPTERS.length - 1);
